@@ -1,0 +1,337 @@
+{
+  "version": "1.2.0",
+  "notes": "",
+  "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
+  "files": [
+    {
+      "path": "app/assets/icon.ico",
+      "url": "app/assets/icon.ico",
+      "sha256": "0516841841a6f40f18efd1c8960e5d56789a39bc24dd21a262cb58406ad0199d",
+      "size": 160267
+    },
+    {
+      "path": "app/assets/tray.png",
+      "url": "app/assets/tray.png",
+      "sha256": "0f236b8263a54c269c9be5fa1a3b6bc72ac8643b44b6e1a1ddb81683c15cd99d",
+      "size": 302849
+    },
+    {
+      "path": "app/assets/zanshang.gif",
+      "url": "app/assets/zanshang.gif",
+      "sha256": "4e1f37a4481ea606cef84241253818f5eae7364572a69e51648a990e9c1d9a6b",
+      "size": 790353
+    },
+    {
+      "path": "app/chat.js",
+      "url": "app/chat.js",
+      "sha256": "005138a2f955479d0db5ad1ada1e570e3d8d57f667f21fd84f0837674e856276",
+      "size": 12935
+    },
+    {
+      "path": "app/i18n.js",
+      "url": "app/i18n.js",
+      "sha256": "bf67982b9941ea499d8b28d677d46354c7f9023f6e744f9941c94b4a22593af0",
+      "size": 5717
+    },
+    {
+      "path": "app/location.js",
+      "url": "app/location.js",
+      "sha256": "f9aa3319fe42b1d3b9df5ca459427dfff3ae30463419d6a891ca8ce8aeb556a5",
+      "size": 6421
+    },
+    {
+      "path": "app/main.js",
+      "url": "app/main.js",
+      "sha256": "6285c87d88abd7a61f3764f4b433da786bc792ae1bbd8bde9ca913807943c766",
+      "size": 127351
+    },
+    {
+      "path": "app/memory.js",
+      "url": "app/memory.js",
+      "sha256": "357cf91b34434f9f9233814fa12219076118b3bf7c8a67703a8bbdb2fdea86aa",
+      "size": 1521
+    },
+    {
+      "path": "app/package.json",
+      "url": "app/package.json",
+      "sha256": "c5e6b862541a7bbafa96716350ed8191d8fe95a80a79265f1143698d2db1fe65",
+      "size": 1749
+    },
+    {
+      "path": "app/peak.js",
+      "url": "app/peak.js",
+      "sha256": "10897bb3ba0c74bfae61448908b92b6c4a44939c2a3b25425e1eef140d58802f",
+      "size": 2792
+    },
+    {
+      "path": "app/persona.js",
+      "url": "app/persona.js",
+      "sha256": "c83a811c38f09f344d8d8d9fc5ae29617ce0180b5df4e7a470af6a023af130cd",
+      "size": 9618
+    },
+    {
+      "path": "app/preload.js",
+      "url": "app/preload.js",
+      "sha256": "18dcc755f4f6874dac05f16ad189bdd7b3cfe0a1df9c981bab0e7d2e7f3f71ad",
+      "size": 6438
+    },
+    {
+      "path": "app/providers.js",
+      "url": "app/providers.js",
+      "sha256": "08de0ce7f32dc1ef0048f5fbc005fb7022cacaae956438ee5eae29f6b22c8bcd",
+      "size": 3485
+    },
+    {
+      "path": "app/reactions.js",
+      "url": "app/reactions.js",
+      "sha256": "b8d101fc46275dbdbd38d88af73551404d259c96415b13a2d9f37f5897049401",
+      "size": 14841
+    },
+    {
+      "path": "app/renderer/ask.css",
+      "url": "app/renderer/ask.css",
+      "sha256": "ac1dda115730d1c4d90116230ee5f97dd37383c310abec63eb102bcc84127f7c",
+      "size": 1708
+    },
+    {
+      "path": "app/renderer/ask.html",
+      "url": "app/renderer/ask.html",
+      "sha256": "5616598a52a78e213855dead909c664c85cb1c2c565e7c1586acd533d0505097",
+      "size": 654
+    },
+    {
+      "path": "app/renderer/ask.js",
+      "url": "app/renderer/ask.js",
+      "sha256": "3cc42c23df78e7311555dbd0315c1c325dab09ff06c5fca1731d53d1b4fc2d1d",
+      "size": 1182
+    },
+    {
+      "path": "app/renderer/bubble-styles.css",
+      "url": "app/renderer/bubble-styles.css",
+      "sha256": "37f441de9f31f53752c9e28e18b9538c253d3db849c91060c7efaa8e5e482d07",
+      "size": 2541
+    },
+    {
+      "path": "app/renderer/bubble-styles.html",
+      "url": "app/renderer/bubble-styles.html",
+      "sha256": "c89fa12cc442426a371ca2e24b6b69828d60defbbbe180ffbbbad01dda27f452",
+      "size": 828
+    },
+    {
+      "path": "app/renderer/bubble-styles.js",
+      "url": "app/renderer/bubble-styles.js",
+      "sha256": "e6d83b96834266deefee6a98b6f1ae61feaf69b75ade7f531bf60a8b7613659f",
+      "size": 2607
+    },
+    {
+      "path": "app/renderer/bubble.css",
+      "url": "app/renderer/bubble.css",
+      "sha256": "2a3fe6c0c4ae0539ab31c4fd2e4ca3bbeea11989f0ec91a2ef169cd960e01ebf",
+      "size": 8429
+    },
+    {
+      "path": "app/renderer/bubble.html",
+      "url": "app/renderer/bubble.html",
+      "sha256": "35b0fa5af646766cba6ec1642b764d79af48767aaf700c3acc8312556af67a7c",
+      "size": 740
+    },
+    {
+      "path": "app/renderer/bubble.js",
+      "url": "app/renderer/bubble.js",
+      "sha256": "ebbed1a8bba590b826afe9b5700b743f41f13d512ff5f950ad81c49a7888c524",
+      "size": 4981
+    },
+    {
+      "path": "app/renderer/calendar.css",
+      "url": "app/renderer/calendar.css",
+      "sha256": "e89de802e1f41617fcdb2444cbf9dc7cdcfbe61a468662f1d1d6f61efbc4e472",
+      "size": 2848
+    },
+    {
+      "path": "app/renderer/calendar.html",
+      "url": "app/renderer/calendar.html",
+      "sha256": "c88180a245c6f1ac761d9f96af0649cbcad5b61fb1c0bc9daab29b7fa5acd0bc",
+      "size": 849
+    },
+    {
+      "path": "app/renderer/calendar.js",
+      "url": "app/renderer/calendar.js",
+      "sha256": "27547110f70c48e1f015e88fe31117fab4ca59251d34a5a3b4685bafdb091f60",
+      "size": 4968
+    },
+    {
+      "path": "app/renderer/chat-log.css",
+      "url": "app/renderer/chat-log.css",
+      "sha256": "51f4cd0d4d8b558a924aea858b491194054a55cbdef00a8edab95e9ab8b8e2aa",
+      "size": 2094
+    },
+    {
+      "path": "app/renderer/chat-log.html",
+      "url": "app/renderer/chat-log.html",
+      "sha256": "af8e65b62ee58390b4d3cae7c129409d9b4fccfe39b5f513b85bb823eb0512d3",
+      "size": 896
+    },
+    {
+      "path": "app/renderer/chat-log.js",
+      "url": "app/renderer/chat-log.js",
+      "sha256": "cc228dab3f51d3c6dad5d115969ecfc17eb540fbf9c577a8dcb40ae7ccd001c4",
+      "size": 4016
+    },
+    {
+      "path": "app/renderer/cursor-hand-click.png",
+      "url": "app/renderer/cursor-hand-click.png",
+      "sha256": "ccc5fc52a67975702c3f21475d9175cc5356abf6f63ebc44ca31a11ffa6bcf03",
+      "size": 887
+    },
+    {
+      "path": "app/renderer/cursor-hand.png",
+      "url": "app/renderer/cursor-hand.png",
+      "sha256": "caafb97688372975e63e333196eea1d52aeb06531109b478325ae10016bd88b3",
+      "size": 988
+    },
+    {
+      "path": "app/renderer/index.html",
+      "url": "app/renderer/index.html",
+      "sha256": "f2d209474e52b75f30be21ba21df3b6a51c5dfd47e0cadfd8f33a694379c6b49",
+      "size": 845
+    },
+    {
+      "path": "app/renderer/menu.css",
+      "url": "app/renderer/menu.css",
+      "sha256": "d18affb5999446e49c50f97e1226a372b0cf853a0ccbdb14e0455d86ffd0db74",
+      "size": 1394
+    },
+    {
+      "path": "app/renderer/menu.html",
+      "url": "app/renderer/menu.html",
+      "sha256": "e158debdd836c06a62585c1f534e091ede173271f89ad09119b4d417028b5e73",
+      "size": 461
+    },
+    {
+      "path": "app/renderer/menu.js",
+      "url": "app/renderer/menu.js",
+      "sha256": "a36982a5d60841d2e63291c1b6ea759f7109c24532054c4c9a6d9141348fee56",
+      "size": 2086
+    },
+    {
+      "path": "app/renderer/pet.js",
+      "url": "app/renderer/pet.js",
+      "sha256": "e5392d3e17a58f764bbde9457db7cde6db19e7e073e74b5c394bec65193f9583",
+      "size": 13045
+    },
+    {
+      "path": "app/renderer/settings.css",
+      "url": "app/renderer/settings.css",
+      "sha256": "ba0f3f855abc3e55622eb5d9b8abca94c5394e9de8bb86362a3136fd5e1cfec2",
+      "size": 4173
+    },
+    {
+      "path": "app/renderer/settings.html",
+      "url": "app/renderer/settings.html",
+      "sha256": "6685cd343f540fab25d91b3ee6f77e668df6249317eaeda296e5976e90142983",
+      "size": 4683
+    },
+    {
+      "path": "app/renderer/settings.js",
+      "url": "app/renderer/settings.js",
+      "sha256": "5e41d8c3bae98f0aca000b48925199a0a67e2d86741ca15e73fc876f22193293",
+      "size": 12672
+    },
+    {
+      "path": "app/renderer/style.css",
+      "url": "app/renderer/style.css",
+      "sha256": "20cf2bead881b418ce4cd5d97078a0e74e3f9f99ec698eb6704e0172b35970c7",
+      "size": 1090
+    },
+    {
+      "path": "app/renderer/theme.css",
+      "url": "app/renderer/theme.css",
+      "sha256": "ac180a513b9a885c599c36d288b9edb08d81558446d110f635eaf5cd7e9538c1",
+      "size": 669
+    },
+    {
+      "path": "app/renderer/tip.css",
+      "url": "app/renderer/tip.css",
+      "sha256": "c580dafa2674e2e94e7ecf21410fe5893702a3a8243a9ddde869cbb82b60fd34",
+      "size": 1431
+    },
+    {
+      "path": "app/renderer/tip.html",
+      "url": "app/renderer/tip.html",
+      "sha256": "b0bdceb90c7cfffb7afdbdaed8d50f3eb927331c7a7eb6964c4589351b157c9c",
+      "size": 941
+    },
+    {
+      "path": "app/renderer/tip.js",
+      "url": "app/renderer/tip.js",
+      "sha256": "6499f96443a7399c24c061e0aa1b5365d112c6390c398d014a472069f0622a43",
+      "size": 1904
+    },
+    {
+      "path": "app/renderer/voice.js",
+      "url": "app/renderer/voice.js",
+      "sha256": "2491ca86088b80ddc1ff4dcde47b01f65a70ad005e710663ce1a2d916d01e8da",
+      "size": 3741
+    },
+    {
+      "path": "app/schedule.js",
+      "url": "app/schedule.js",
+      "sha256": "0b72548086770e8d7b790365dd65c0fd2b0dce55a215e1a8659848fb6cceca67",
+      "size": 3546
+    },
+    {
+      "path": "app/screen.js",
+      "url": "app/screen.js",
+      "sha256": "f2941b3a1a4c6ac2715b9bdbfcb968bcd9cc959f699ef000e89aea66f10536c9",
+      "size": 1733
+    },
+    {
+      "path": "app/updater.js",
+      "url": "app/updater.js",
+      "sha256": "2e2c68fa9ae9246f9b560bdbd886ea35338189e0080293a56e0907f3b5c4e789",
+      "size": 6957
+    },
+    {
+      "path": "app/voice.js",
+      "url": "app/voice.js",
+      "sha256": "e9f138872015f4bb8b3bdc765edbb5519dca241c11152c92dd0808c810e73945",
+      "size": 2227
+    },
+    {
+      "path": "app/web.js",
+      "url": "app/web.js",
+      "sha256": "fa05e409fe5c4832f92d8ed8b09b63e4979d5e769a332cb2d49f98846469683e",
+      "size": 6200
+    },
+    {
+      "path": "native/cursor.ps1",
+      "url": "native/cursor.ps1",
+      "sha256": "ad0ab1ccc688e8048a4e123fc5deff5dde0beceed0d4d024d539c3e9a71c6109",
+      "size": 564
+    },
+    {
+      "path": "native/fullscreen.ps1",
+      "url": "native/fullscreen.ps1",
+      "sha256": "26062ac437f8255a30e6bfd98a75f0e37d7f3ade23f2a497f2b670bc2b09ae0c",
+      "size": 3488
+    },
+    {
+      "path": "native/location.ps1",
+      "url": "native/location.ps1",
+      "sha256": "231ee8f766400184d2289526edcc97f7e976d5f7ef57e48a29df53fb41389154",
+      "size": 1747
+    },
+    {
+      "path": "native/ocr.ps1",
+      "url": "native/ocr.ps1",
+      "sha256": "d1b8cfe267e51ba836f3714c5dd87dc95248e009dcd1388c612648081770999e",
+      "size": 1857
+    },
+    {
+      "path": "native/stt.ps1",
+      "url": "native/stt.ps1",
+      "sha256": "93147b7ac4bcd0af0d5524b63416cd2641469fb05d6eacdaaf5c6c61834d7c03",
+      "size": 765
+    }
+  ]
+}

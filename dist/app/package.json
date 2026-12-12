@@ -1,0 +1,83 @@
+{
+  "name": "whale-girl-pet",
+  "productName": "啥子桌宠",
+  "version": "1.2.0",
+  "private": true,
+  "description": "啥子桌宠 — 一个独立的 Windows 桌面宠物",
+  "author": "星空",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --remote-debugging-port=9333",
+    "pack": "electron-builder --win",
+    "build:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.xingkong.whalegirlpet",
+    "productName": "啥子桌宠",
+    "copyright": "Copyright © 2026 星空",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "chat.js",
+      "web.js",
+      "providers.js",
+      "voice.js",
+      "screen.js",
+      "location.js",
+      "memory.js",
+      "reactions.js",
+      "persona.js",
+      "schedule.js",
+      "persona-card.md",
+      "peak.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/icon.ico",
+      "assets/tray.png",
+      "assets/zanshang.gif",
+      "updater.js",
+      "i18n.js"
+    ],
+    "extraResources": [
+      {
+        "from": "native",
+        "to": "native"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "assets/素材",
+        "to": "素材"
+      },
+      {
+        "from": "assets/琪露诺表情包",
+        "to": "琪露诺表情包"
+      },
+      {
+        "from": "build/使用说明.txt",
+        "to": "使用说明.txt"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "compression": "normal"
+  }
+}

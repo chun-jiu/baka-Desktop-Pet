@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>啥子桌宠 · 设置</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <h1 data-copy="sectionModel">模型服务</h1>
+    <p class="hint" data-copy="introModel">
+      选一家服务，把它的 Key 贴进来。聊天、看屏幕、查余额都用它。
+    </p>
+
+    <p id="status" class="status" data-copy="statusLoading">读取中…</p>
+
+    <label class="row">
+      <span class="row-label" data-copy="labelService">服务</span>
+      <select id="provider"></select>
+    </label>
+
+    <label class="row">
+      <span class="row-label" data-copy="labelModel">模型</span>
+      <input id="model" type="text" list="model-list" placeholder="模型名" autocomplete="off" spellcheck="false" />
+    </label>
+    <datalist id="model-list"></datalist>
+
+    <div class="field" id="base-url-field">
+      <input id="base-url" type="text" placeholder="接口地址（留空用默认）" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="field">
+      <input id="key" type="password" placeholder="粘贴 API Key" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <div class="actions wrap">
+      <button id="save" type="button" class="primary" data-copy="save">保存</button>
+      <button id="clear" type="button" data-copy="clearKey">清除这个服务的 Key</button>
+      <span id="toast" class="toast"></span>
+    </div>
+
+    <p class="hint small">
+      <span id="key-link" class="link">到这个服务的开放平台创建 Key</span>
+      <span id="provider-note"></span>
+    </p>
+
+    <p id="storage" class="hint small"></p>
+
+    <hr class="split" />
+
+    <h1 data-copy="sectionMore">更多设置</h1>
+
+    <label class="row">
+      <span class="row-label">语言 / Language</span>
+      <select id="language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span class="row-label" data-copy="web">联网（搜索和看网页）</span>
+      <input id="opt-web" type="checkbox" />
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="look">看屏幕</span>
+      <input id="opt-vision" type="checkbox" />
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="location">定位</span>
+      <input id="opt-location" type="checkbox" />
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="locationSource">定位来源</span>
+      <select id="opt-location-source">
+        <option value="system">系统 / GPS（读不到再用 IP）</option>
+        <option value="ip">只用 IP 估算</option>
+      </select>
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="idleRatio">待机台词走模型的比例</span>
+      <span class="row-value">
+        <input id="opt-idle-ratio" type="range" min="0" max="100" step="10" />
+        <b id="opt-idle-ratio-value">50%</b>
+      </span>
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="sedentary">久坐提醒（每小时）</span>
+      <input id="opt-sedentary" type="checkbox" />
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="wander">待机时自己走动</span>
+      <input id="opt-wander" type="checkbox" />
+    </label>
+    <label class="row">
+      <span class="row-label" data-copy="autoStart">开机自启</span>
+      <input id="opt-autostart" type="checkbox" />
+    </label>
+
+    <div class="actions wrap">
+      <button id="save-options" type="button" class="primary" data-copy="saveOptions">保存设置</button>
+      <button id="open-calendar" type="button" data-copy="calendar">日程与闹钟…</button>
+      <span id="options-toast" class="toast"></span>
+    </div>
+
+    <hr class="split" />
+
+    <h1 data-copy="sectionOther">其他</h1>
+
+    <div class="actions wrap">
+      <button id="open-styles" type="button" data-copy="styles">气泡样式…</button>
+      <button id="open-tip" type="button" data-copy="tip">请我喝杯奶茶</button>
+      <button id="check-update" type="button" data-copy="checkUpdate">检查更新</button>
+      <button id="update-now" type="button" hidden>立即更新</button>
+    </div>
+
+    <p id="update-status" class="hint small"></p>
+    <p id="about" class="hint small"></p>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

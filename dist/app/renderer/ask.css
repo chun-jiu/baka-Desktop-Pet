@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font: 13px/1.5 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--ink-500);
+  border-radius: 12px;
+  background: rgba(22, 35, 45, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  -webkit-app-region: no-drag;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--ink-500);
+}
+
+button {
+  flex: none;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  border: 1px solid var(--ink-500);
+  background: transparent;
+  color: var(--blue-200);
+}
+
+.mic .dots {
+  display: none;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mic.busy {
+  border-color: var(--blue-500);
+}
+
+.mic.busy svg {
+  display: none;
+}
+
+.mic.busy .dots {
+  display: inline;
+}
+
+.mic:hover {
+  border-color: var(--blue-500);
+}
+
+.mic.rec {
+  border-color: #d9534f;
+  background: #40222a;
+  color: #ffb3ae;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.send {
+  width: 36px;
+  background: var(--blue-600);
+  color: #fff;
+  font-size: 15px;
+}
+
+.send:hover {
+  background: var(--blue-500);
+}
