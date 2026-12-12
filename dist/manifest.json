@@ -268,12 +268,6 @@
       "size": 1904
     },
     {
-      "path": "app/renderer/voice.js",
-      "url": "app/renderer/voice.js",
-      "sha256": "2491ca86088b80ddc1ff4dcde47b01f65a70ad005e710663ce1a2d916d01e8da",
-      "size": 3741
-    },
-    {
       "path": "app/schedule.js",
       "url": "app/schedule.js",
       "sha256": "0b72548086770e8d7b790365dd65c0fd2b0dce55a215e1a8659848fb6cceca67",
@@ -290,12 +284,6 @@
       "url": "app/updater.js",
       "sha256": "2e2c68fa9ae9246f9b560bdbd886ea35338189e0080293a56e0907f3b5c4e789",
       "size": 6957
-    },
-    {
-      "path": "app/voice.js",
-      "url": "app/voice.js",
-      "sha256": "e9f138872015f4bb8b3bdc765edbb5519dca241c11152c92dd0808c810e73945",
-      "size": 2227
     },
     {
       "path": "app/web.js",
@@ -326,12 +314,6 @@
       "url": "native/ocr.ps1",
       "sha256": "d1b8cfe267e51ba836f3714c5dd87dc95248e009dcd1388c612648081770999e",
       "size": 1857
-    },
-    {
-      "path": "native/stt.ps1",
-      "url": "native/stt.ps1",
-      "sha256": "93147b7ac4bcd0af0d5524b63416cd2641469fb05d6eacdaaf5c6c61834d7c03",
-      "size": 765
     }
   ]
 }
