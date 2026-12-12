@@ -286,6 +286,12 @@
       "size": 6957
     },
     {
+      "path": "app/voice.js",
+      "url": "app/voice.js",
+      "sha256": "93e01b8473de153adda1ddc9e386fde730c14a8a4dd529790b06b65f98385cad",
+      "size": 2146
+    },
+    {
       "path": "app/web.js",
       "url": "app/web.js",
       "sha256": "fa05e409fe5c4832f92d8ed8b09b63e4979d5e769a332cb2d49f98846469683e",
