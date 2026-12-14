@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "notes": "",
   "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
   "files": [
@@ -42,8 +42,8 @@
     {
       "path": "app/main.js",
       "url": "app/main.js",
-      "sha256": "6285c87d88abd7a61f3764f4b433da786bc792ae1bbd8bde9ca913807943c766",
-      "size": 127351
+      "sha256": "8d714380601770a0479f5b5771f4d2d7886ea28315afcaab68223404aeb9041d",
+      "size": 127735
     },
     {
       "path": "app/memory.js",
@@ -54,7 +54,7 @@
     {
       "path": "app/package.json",
       "url": "app/package.json",
-      "sha256": "c5e6b862541a7bbafa96716350ed8191d8fe95a80a79265f1143698d2db1fe65",
+      "sha256": "eaffd22d565b1bdc9b9f9e898d9acda4a235039b4cc184504b333361a2c33d10",
       "size": 1749
     },
     {
@@ -72,8 +72,8 @@
     {
       "path": "app/preload.js",
       "url": "app/preload.js",
-      "sha256": "18dcc755f4f6874dac05f16ad189bdd7b3cfe0a1df9c981bab0e7d2e7f3f71ad",
-      "size": 6438
+      "sha256": "f5acb7ecaf3029ac2b526294addabb3f59486674d8a868909c2db220fca57810",
+      "size": 6497
     },
     {
       "path": "app/providers.js",
@@ -216,8 +216,8 @@
     {
       "path": "app/renderer/pet.js",
       "url": "app/renderer/pet.js",
-      "sha256": "e5392d3e17a58f764bbde9457db7cde6db19e7e073e74b5c394bec65193f9583",
-      "size": 13045
+      "sha256": "439f1f26ef793e3c78978428545633d03179b2521dfe7272bb866cc19b5e6e5e",
+      "size": 13077
     },
     {
       "path": "app/renderer/settings.css",

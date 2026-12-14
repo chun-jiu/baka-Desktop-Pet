@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("petHost", {
   // --- pet window ---
   /** Move the window by a screen-space delta (CSS px == DIP). */
   drag: (dx, dy) => ipcRenderer.send("pet:drag", { dx, dy }),
+  pointerDown: () => ipcRenderer.send("pet:pointer-down"),
   /** Tell main the pet is being carried, so it can change her face. */
   dragState: (dragging) => ipcRenderer.send("pet:drag-state", !!dragging),
   /** Resize the window, keeping the bottom-right corner pinned. */

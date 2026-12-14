@@ -869,6 +869,7 @@ function movePetTo(target, duration = 500) {
       if (!win || win.isDestroyed() || carrying || hidden || quitting || fullscreenActive) return resolve();
       const k = Math.min(1, (Date.now() - began) / Math.max(1, duration));
       const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      if (carrying) return resolve();
       win.setBounds({
         x: Math.round(start.x + (target.x - start.x) * ease),
         y: Math.round(start.y + (target.y - start.y) * ease),
@@ -987,10 +988,13 @@ async function bobWindow(times = 2) {
 }
 
 let approaching = false;
+// 用户一按住桌宠就中止"跟着鼠标走"，否则跟随循环会不停把窗口拽回光标。
+let approachAbort = false;
 
 /** 跟着鼠标走一段时间，再回原位；只动自己，不碰用户的鼠标。 */
 async function approachCursor(durationMs = 10000) {
   if (approaching || !win || win.isDestroyed()) return;
+  approachAbort = false;
   approaching = true;
   try {
     // 正在溜达/弹跳时先等它走完，否则移动会被 moving 挡掉。
@@ -1011,6 +1015,7 @@ async function approachCursor(durationMs = 10000) {
         win &&
         !win.isDestroyed() &&
         !carrying &&
+        !approachAbort &&
         !hidden &&
         !fullscreenActive &&
         !quitting
@@ -1027,7 +1032,7 @@ async function approachCursor(durationMs = 10000) {
         await SLEEP(80);
       }
     } finally {
-      if (!carrying && !hidden && !fullscreenActive && !quitting) {
+      if (!carrying && !approachAbort && !hidden && !fullscreenActive && !quitting) {
         await movePetTo({ x: original.x, y: original.y }, 600).catch(() => {});
       }
     }
@@ -3128,6 +3133,11 @@ function registerIpc() {
   ipcMain.on("settings:balance", () => showBalance());
 
 
+
+  ipcMain.on("pet:pointer-down", () => {
+    // 按住桌宠时立刻取消自动跟随，交给拖动处理。
+    approachAbort = true;
+  });
 
   ipcMain.on("pet:drag", (_e, delta) => {
     noteInteraction();

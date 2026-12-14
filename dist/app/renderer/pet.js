@@ -252,6 +252,7 @@ let clickTimer = null;
 
 IMG.addEventListener("pointerdown", (e) => {
   if (e.button !== 0) return;
+  window.petHost.pointerDown();
   dragging = true;
   dragMoved = 0;
   dragStarted = false;
