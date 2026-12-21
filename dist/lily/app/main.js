@@ -2380,6 +2380,7 @@ async function sendChat(text, options) {
       clearTimeout(intentTimeout);
       if (chatAbort === intentController) chatAbort = null;
     }
+    if (!intent) intent = { discuss: true, topic: message.slice(0, 120), rounds: 4 };
     if (intent && intent.discuss) {
       const started = startDuoChat({ topic: intent.topic, rounds: intent.rounds });
       if (started.ok) {
@@ -2482,9 +2483,8 @@ async function sendChat(text, options) {
 function looksLikeDuoDiscussion(text) {
   const s = String(text || "");
   if (!s) return false;
-  const pair = /你俩|你两|你两个|你们俩|你们两(?:个)?|你们两位|你们二位|两位(?:桌宠|小可爱|妖精|小家伙)|二位|两个人|两位|两个(?:人|角色|桌宠|家伙|小可爱|妖精)|这(?:两|俩)(?:个)?|那(?:两|俩)(?:个)?|她俩|她们俩|她们两个|他俩|他们俩|他们两个|双方|互相|彼此|相互|琪露诺.*莉莉白|莉莉白.*琪露诺/.test(s) || /\b(you two|you both|both of you|the two of you|each other)\b/i.test(s);
-  const talk = /聊|聊天|讨论|商量|说一下|说一说|对话|谈谈|说说|讲讲|辩论|探讨|争一争|争论|合计|研究|交流|认识|打招呼|介绍|夸|吐槽|拌嘴|对谈/.test(s) || /\b(chat|talk|discuss|debate|converse)\b/i.test(s);
-  return pair && talk;
+  // 用户要求放宽：只要叫到两只（单说“你们”也算），就进入自动互聊。
+  return /你们|你俩|你两|两位|二位|互相|彼此|双方|两人|两个(?:人|角色|桌宠|家伙|小可爱|妖精)|她俩|她们俩|她们|他们|琪露诺.*莉莉白|莉莉白.*琪露诺/.test(s) || /\b(you two|you both|both of you|each other|you all|you guys)\b/i.test(s);
 }
 
 /** Read {discuss, topic, rounds} out of the classifier's small JSON answer. */
@@ -2495,7 +2495,6 @@ function parseDuoIntent(raw) {
   if (!match) return null;
   try {
     const obj = JSON.parse(match[0]);
-    if (!(obj.discuss === true || obj.discuss === "true")) return { discuss: false };
     let rounds = Math.round(Number(obj.rounds));
     if (!Number.isFinite(rounds)) rounds = 4;
     rounds = Math.max(3, Math.min(8, rounds));
@@ -2507,10 +2506,10 @@ function parseDuoIntent(raw) {
 
 async function detectDuoDiscussionIntent(message, apiKey, signal) {
   const system = [
-    "你是一个只做判断的小分类器，不要扮演角色，也不要回复用户。",
-    "判断用户这句话是不是想让两个桌宠（琪露诺和莉莉白）彼此聊天、讨论、辩论或商量。",
-    "只有当用户明确是在让两个桌宠彼此对话、互相聊时，discuss 才是 true；只是向两只一起提问（例如“你们帮我想一下晚上吃什么吧”）、问他们刚才聊了什么、只是问其中一个人、让其中一个转告另一个、比较他们、或只叫其中一个做事，discuss 都是 false。不要因为句子里出现“你们/他们/她们”就判 true。例：“你们俩聊聊晚上吃什么”→是让两只聊，可以 true；“你们刚才聊了什么”→ false。",
-    "只输出一个 JSON 对象，不要 Markdown、不要解释。字段：discuss（true 或 false）、topic（字符串）、rounds（3 到 8 的整数）。",
+    "你是一个只做提取的小助手，不要扮演角色，也不要回复用户。",
+    "用户在对两个桌宠（琪露诺和莉莉白）说话；这句话里出现了“你们/你们俩/他们两个/互相”等双人指代，已经按用户的明确要求进入自动互聊。",
+    "请从这句话里提取要聊的 topic 和 rounds 数字；无论用户是在求主意、提问还是直接叫他们聊，都算要他们两只一起想、一起说，不要再拒绝或判 false。",
+    "只输出一个 JSON 对象，不要 Markdown、不要解释。字段：discuss（永远是 true）、topic（字符串）、rounds（3 到 8 的整数）。",
     "topic 用一句短语概括要聊的话题，最多 30 字；没有明确话题就留空。",
     "rounds 是一来一回算一回合；用户指定了就照用（夹到 3 到 8），没指定就按话题选一个 3 到 8 的回合数。"
   ].join("\n");
