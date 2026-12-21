@@ -1,6 +1,6 @@
 {
-  "version": "1.2.2",
-  "notes": "2026-12-21 1.2.2：莉莉白独立分支上线，自动配对、自动接话、自动互聊；表情重绑、长短句更自然、新图标和莉莉白打赏码；修复待机 Cozy-CupIdle 卡住互动。（莉莉白分支）",
+  "version": "1.2.3",
+  "notes": "2026-12-21 1.2.3：收紧双宠自动互聊的触发词，单说“你们/他们”或问“你们刚才聊了什么”不再误触；含 1.2.2 的莉莉白独立分支、自动配对、自动接话、表情重绑与待机修复。（莉莉白分支）",
   "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
   "files": [
     {
@@ -54,8 +54,8 @@
     {
       "path": "app/main.js",
       "url": "app/main.js",
-      "sha256": "21654c1d0e1dbc307d817241506d374bb0ea0af72f58a94c9f0101be7ea2844e",
-      "size": 145700
+      "sha256": "ff5584828a5c9896702f610e1bdedf02e2cc7dd66942404744471567d1a68fc0",
+      "size": 146248
     },
     {
       "path": "app/memory.js",
@@ -72,7 +72,7 @@
     {
       "path": "app/package.json",
       "url": "app/package.json",
-      "sha256": "dea18acc86602d6468ed41a6d295a0ffcc4ae09950d94c4da582fe4c2f0e9496",
+      "sha256": "049ab35447afaf6802561cda9012e8a84f8a07c0aad5897e5ca1591433c57b0b",
       "size": 1839
     },
     {
@@ -342,8 +342,8 @@
     {
       "path": "使用说明.txt",
       "url": "%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt",
-      "sha256": "8a06b80c2ee8f327d54df7447f0d52b682f5291af0db847a65d7c57b3210965e",
-      "size": 11017
+      "sha256": "1be85ffd5438401377928aa4622b9f2caba2f7c439bfac3994ea9a8e7f740d91",
+      "size": 11149
     },
     {
       "path": "莉莉白表情包/ANIM_Lurk-1.webp",
