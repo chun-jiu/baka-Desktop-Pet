@@ -1,0 +1,361 @@
+{
+  "version": "1.2.2",
+  "notes": "2026-12-21 1.2.2：莉莉白独立分支上线，自动配对、自动接话、自动互聊；表情重绑、长短句更自然、新图标和莉莉白打赏码；修复待机 Cozy-CupIdle 卡住互动。（莉莉白分支）",
+  "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
+  "files": [
+    {
+      "path": "app/assets/icon.ico",
+      "url": "app/assets/icon.ico",
+      "sha256": "8d5f61cfed399e82a8a37b392826068f4fa6b3ab4f4dcc556254b0826bd4c2e8",
+      "size": 182326
+    },
+    {
+      "path": "app/assets/tray.png",
+      "url": "app/assets/tray.png",
+      "sha256": "060d028de3b11cb10e1e419335d1a7a0816615985d1dbd5bb6728866ac541dbb",
+      "size": 338453
+    },
+    {
+      "path": "app/assets/zanshang.gif",
+      "url": "app/assets/zanshang.gif",
+      "sha256": "3e37aec2e4c74f466b7c64f282eebb35d53d1118f17bb5179340332cece40eab",
+      "size": 1987104
+    },
+    {
+      "path": "app/characters.js",
+      "url": "app/characters.js",
+      "sha256": "01ae22560fa3bed149f1db78e9a17a24c662968966eb2bf791e2f74eafe976db",
+      "size": 2021
+    },
+    {
+      "path": "app/chat.js",
+      "url": "app/chat.js",
+      "sha256": "005138a2f955479d0db5ad1ada1e570e3d8d57f667f21fd84f0837674e856276",
+      "size": 12935
+    },
+    {
+      "path": "app/duo.js",
+      "url": "app/duo.js",
+      "sha256": "f8e97c860f3f79c69a7ff6c414e1f19d682d442382345078c0185b300133c90d",
+      "size": 12623
+    },
+    {
+      "path": "app/i18n.js",
+      "url": "app/i18n.js",
+      "sha256": "a09029318dede5ccc7b53ed2cb6226d0ac7064a0064317fd5c14dcb363c7af61",
+      "size": 5769
+    },
+    {
+      "path": "app/location.js",
+      "url": "app/location.js",
+      "sha256": "f9aa3319fe42b1d3b9df5ca459427dfff3ae30463419d6a891ca8ce8aeb556a5",
+      "size": 6421
+    },
+    {
+      "path": "app/main.js",
+      "url": "app/main.js",
+      "sha256": "21654c1d0e1dbc307d817241506d374bb0ea0af72f58a94c9f0101be7ea2844e",
+      "size": 145700
+    },
+    {
+      "path": "app/memory.js",
+      "url": "app/memory.js",
+      "sha256": "9698d5256843b492d0e973a645a3a0d98abc7d9ad35eae984388b5d135dede86",
+      "size": 1578
+    },
+    {
+      "path": "app/natural-voice.js",
+      "url": "app/natural-voice.js",
+      "sha256": "4123955e784fa97211444576ed44f8630b684481c36b4f2fdccc99ca150ad495",
+      "size": 3737
+    },
+    {
+      "path": "app/package.json",
+      "url": "app/package.json",
+      "sha256": "dea18acc86602d6468ed41a6d295a0ffcc4ae09950d94c4da582fe4c2f0e9496",
+      "size": 1839
+    },
+    {
+      "path": "app/peak.js",
+      "url": "app/peak.js",
+      "sha256": "87713f5f24e9ad802d3e90e3f4797822ddd26e55f7a82fa4fcc83de72f390e60",
+      "size": 2721
+    },
+    {
+      "path": "app/persona.js",
+      "url": "app/persona.js",
+      "sha256": "ba15e9c2a20940c2889b2618027d0849774ed974a0d918809fb846982edd1198",
+      "size": 9644
+    },
+    {
+      "path": "app/preload.js",
+      "url": "app/preload.js",
+      "sha256": "44623a56924be36f18ac77cfb5fa77116898f90d931cfd26d3c3a2f139d74310",
+      "size": 6858
+    },
+    {
+      "path": "app/providers.js",
+      "url": "app/providers.js",
+      "sha256": "08de0ce7f32dc1ef0048f5fbc005fb7022cacaae956438ee5eae29f6b22c8bcd",
+      "size": 3485
+    },
+    {
+      "path": "app/reactions.js",
+      "url": "app/reactions.js",
+      "sha256": "393e6794ad97f1ad9dd4ffb5b7907414b54a71abd4073def48c3e0a9ee09caca",
+      "size": 16389
+    },
+    {
+      "path": "app/renderer/ask.css",
+      "url": "app/renderer/ask.css",
+      "sha256": "6da8ab83d632cc5ea50240f6ae2bea5e4f721c126c186c6ad6320596f99593d2",
+      "size": 1937
+    },
+    {
+      "path": "app/renderer/ask.html",
+      "url": "app/renderer/ask.html",
+      "sha256": "5190141eca5837796bce7c04a57957e5eea9ed065ce8ec11f59037f09598dc07",
+      "size": 778
+    },
+    {
+      "path": "app/renderer/ask.js",
+      "url": "app/renderer/ask.js",
+      "sha256": "79cc131a6aa3626991bc189be9e907fa273a5c694feacbf7f8789db33ce1bfaf",
+      "size": 2109
+    },
+    {
+      "path": "app/renderer/bubble-styles.css",
+      "url": "app/renderer/bubble-styles.css",
+      "sha256": "9b4c2d481d59b0f00a85f6fa8cda6e7c1a019c85ce952c865cd709c40c59e6ed",
+      "size": 2418
+    },
+    {
+      "path": "app/renderer/bubble-styles.html",
+      "url": "app/renderer/bubble-styles.html",
+      "sha256": "c89fa12cc442426a371ca2e24b6b69828d60defbbbe180ffbbbad01dda27f452",
+      "size": 828
+    },
+    {
+      "path": "app/renderer/bubble-styles.js",
+      "url": "app/renderer/bubble-styles.js",
+      "sha256": "1d703ae607a486d13777e5fe797b251c099b2e2eaa804ff329ddbee7c7ae11fb",
+      "size": 2574
+    },
+    {
+      "path": "app/renderer/bubble.css",
+      "url": "app/renderer/bubble.css",
+      "sha256": "3ddd466ec003c9e3a2dc68526eb5738bee79a513c455cb061c5c055ba3113730",
+      "size": 8231
+    },
+    {
+      "path": "app/renderer/bubble.html",
+      "url": "app/renderer/bubble.html",
+      "sha256": "f367db8f9b2c8326337b25925bab02cee1122f624114a5f8fed9bdc3edad68f3",
+      "size": 722
+    },
+    {
+      "path": "app/renderer/bubble.js",
+      "url": "app/renderer/bubble.js",
+      "sha256": "ebbed1a8bba590b826afe9b5700b743f41f13d512ff5f950ad81c49a7888c524",
+      "size": 4981
+    },
+    {
+      "path": "app/renderer/calendar.css",
+      "url": "app/renderer/calendar.css",
+      "sha256": "e89de802e1f41617fcdb2444cbf9dc7cdcfbe61a468662f1d1d6f61efbc4e472",
+      "size": 2848
+    },
+    {
+      "path": "app/renderer/calendar.html",
+      "url": "app/renderer/calendar.html",
+      "sha256": "c88180a245c6f1ac761d9f96af0649cbcad5b61fb1c0bc9daab29b7fa5acd0bc",
+      "size": 849
+    },
+    {
+      "path": "app/renderer/calendar.js",
+      "url": "app/renderer/calendar.js",
+      "sha256": "27547110f70c48e1f015e88fe31117fab4ca59251d34a5a3b4685bafdb091f60",
+      "size": 4968
+    },
+    {
+      "path": "app/renderer/chat-log.css",
+      "url": "app/renderer/chat-log.css",
+      "sha256": "51f4cd0d4d8b558a924aea858b491194054a55cbdef00a8edab95e9ab8b8e2aa",
+      "size": 2094
+    },
+    {
+      "path": "app/renderer/chat-log.html",
+      "url": "app/renderer/chat-log.html",
+      "sha256": "af8e65b62ee58390b4d3cae7c129409d9b4fccfe39b5f513b85bb823eb0512d3",
+      "size": 896
+    },
+    {
+      "path": "app/renderer/chat-log.js",
+      "url": "app/renderer/chat-log.js",
+      "sha256": "5f3f5c8b2a56f510ce54f9cdc34fd484e3d0da68132a6ee3f71452c18b74939e",
+      "size": 4028
+    },
+    {
+      "path": "app/renderer/cursor-hand-click.png",
+      "url": "app/renderer/cursor-hand-click.png",
+      "sha256": "ccc5fc52a67975702c3f21475d9175cc5356abf6f63ebc44ca31a11ffa6bcf03",
+      "size": 887
+    },
+    {
+      "path": "app/renderer/cursor-hand.png",
+      "url": "app/renderer/cursor-hand.png",
+      "sha256": "caafb97688372975e63e333196eea1d52aeb06531109b478325ae10016bd88b3",
+      "size": 988
+    },
+    {
+      "path": "app/renderer/index.html",
+      "url": "app/renderer/index.html",
+      "sha256": "f2d209474e52b75f30be21ba21df3b6a51c5dfd47e0cadfd8f33a694379c6b49",
+      "size": 845
+    },
+    {
+      "path": "app/renderer/menu.css",
+      "url": "app/renderer/menu.css",
+      "sha256": "5b661bdefc1b69569ea634ed458cb77cb1915ebaceaec6b19bf948464e0ccf61",
+      "size": 1329
+    },
+    {
+      "path": "app/renderer/menu.html",
+      "url": "app/renderer/menu.html",
+      "sha256": "423699196b2bb99484fbd5fd44494d20d84c9ba20a441c4509a75a445cba7eed",
+      "size": 446
+    },
+    {
+      "path": "app/renderer/menu.js",
+      "url": "app/renderer/menu.js",
+      "sha256": "67960f30c240be29f33254f13808cf392a4fe834f4d0e467cc6c09656ce24992",
+      "size": 2029
+    },
+    {
+      "path": "app/renderer/pet.js",
+      "url": "app/renderer/pet.js",
+      "sha256": "439f1f26ef793e3c78978428545633d03179b2521dfe7272bb866cc19b5e6e5e",
+      "size": 13077
+    },
+    {
+      "path": "app/renderer/settings.css",
+      "url": "app/renderer/settings.css",
+      "sha256": "ba0f3f855abc3e55622eb5d9b8abca94c5394e9de8bb86362a3136fd5e1cfec2",
+      "size": 4173
+    },
+    {
+      "path": "app/renderer/settings.html",
+      "url": "app/renderer/settings.html",
+      "sha256": "6685cd343f540fab25d91b3ee6f77e668df6249317eaeda296e5976e90142983",
+      "size": 4683
+    },
+    {
+      "path": "app/renderer/settings.js",
+      "url": "app/renderer/settings.js",
+      "sha256": "5e41d8c3bae98f0aca000b48925199a0a67e2d86741ca15e73fc876f22193293",
+      "size": 12672
+    },
+    {
+      "path": "app/renderer/style.css",
+      "url": "app/renderer/style.css",
+      "sha256": "b42a5bf36e959a457f29ea251e04ce980d901801161057631330e14638976b9f",
+      "size": 1045
+    },
+    {
+      "path": "app/renderer/theme.css",
+      "url": "app/renderer/theme.css",
+      "sha256": "ac180a513b9a885c599c36d288b9edb08d81558446d110f635eaf5cd7e9538c1",
+      "size": 669
+    },
+    {
+      "path": "app/renderer/tip.css",
+      "url": "app/renderer/tip.css",
+      "sha256": "557a422ecc0811495ab24d0573dda78b36b241cca430b93df479de3f2c1e85db",
+      "size": 1366
+    },
+    {
+      "path": "app/renderer/tip.html",
+      "url": "app/renderer/tip.html",
+      "sha256": "8681664ebc6a52258337aa4ad13fcf5e8ef65f19b7dc6a238707957ee610946c",
+      "size": 920
+    },
+    {
+      "path": "app/renderer/tip.js",
+      "url": "app/renderer/tip.js",
+      "sha256": "1b8a63bb2ca62cd75655fc5f64874079d59d11e746067e392a12b67f9462500f",
+      "size": 1852
+    },
+    {
+      "path": "app/schedule.js",
+      "url": "app/schedule.js",
+      "sha256": "0b72548086770e8d7b790365dd65c0fd2b0dce55a215e1a8659848fb6cceca67",
+      "size": 3546
+    },
+    {
+      "path": "app/screen.js",
+      "url": "app/screen.js",
+      "sha256": "f2941b3a1a4c6ac2715b9bdbfcb968bcd9cc959f699ef000e89aea66f10536c9",
+      "size": 1733
+    },
+    {
+      "path": "app/updater.js",
+      "url": "app/updater.js",
+      "sha256": "bd949405f07e2aea519e4cec42c3d0da48ede56735f3066b86f3f88eb0f1a08c",
+      "size": 7154
+    },
+    {
+      "path": "app/voice.js",
+      "url": "app/voice.js",
+      "sha256": "93e01b8473de153adda1ddc9e386fde730c14a8a4dd529790b06b65f98385cad",
+      "size": 2146
+    },
+    {
+      "path": "app/web.js",
+      "url": "app/web.js",
+      "sha256": "fa05e409fe5c4832f92d8ed8b09b63e4979d5e769a332cb2d49f98846469683e",
+      "size": 6200
+    },
+    {
+      "path": "native/cursor.ps1",
+      "url": "native/cursor.ps1",
+      "sha256": "ad0ab1ccc688e8048a4e123fc5deff5dde0beceed0d4d024d539c3e9a71c6109",
+      "size": 564
+    },
+    {
+      "path": "native/fullscreen.ps1",
+      "url": "native/fullscreen.ps1",
+      "sha256": "26062ac437f8255a30e6bfd98a75f0e37d7f3ade23f2a497f2b670bc2b09ae0c",
+      "size": 3488
+    },
+    {
+      "path": "native/location.ps1",
+      "url": "native/location.ps1",
+      "sha256": "231ee8f766400184d2289526edcc97f7e976d5f7ef57e48a29df53fb41389154",
+      "size": 1747
+    },
+    {
+      "path": "native/ocr.ps1",
+      "url": "native/ocr.ps1",
+      "sha256": "d1b8cfe267e51ba836f3714c5dd87dc95248e009dcd1388c612648081770999e",
+      "size": 1857
+    },
+    {
+      "path": "使用说明.txt",
+      "url": "%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt",
+      "sha256": "8a06b80c2ee8f327d54df7447f0d52b682f5291af0db847a65d7c57b3210965e",
+      "size": 11017
+    },
+    {
+      "path": "莉莉白表情包/ANIM_Lurk-1.webp",
+      "url": "%E8%8E%89%E8%8E%89%E7%99%BD%E8%A1%A8%E6%83%85%E5%8C%85/ANIM_Lurk-1.webp",
+      "sha256": "ca2fcd75ac9f1a9a4e5f2e9804171c12e28cf3483e8b3d38f9f3bfc55cd38408",
+      "size": 507490
+    },
+    {
+      "path": "莉莉白表情包/ANIM_Lurk-2.webp",
+      "url": "%E8%8E%89%E8%8E%89%E7%99%BD%E8%A1%A8%E6%83%85%E5%8C%85/ANIM_Lurk-2.webp",
+      "sha256": "fb0a47e5a059f5ed4aad064410c76cae1a91b856913fa1a5ca9f89020a2f323d",
+      "size": 795224
+    }
+  ]
+}

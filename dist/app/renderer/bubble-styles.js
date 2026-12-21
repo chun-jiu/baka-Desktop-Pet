@@ -13,7 +13,7 @@
 const grid = document.getElementById("grid");
 
 /** Long enough to wrap onto a second line, so the cards show the real shape. */
-const SAMPLE = "咱来啦！咱是琪露诺～\n右键我可以看菜单。";
+let SAMPLE = "咱来啦！咱是琪露诺～\n右键我可以看菜单。";
 
 let selected = null;
 
@@ -64,6 +64,7 @@ function choose(id) {
 async function boot() {
   const state = await window.petHost.bubbleStyles();
   selected = state.current;
+  if (state.sample) SAMPLE = state.sample;
   render(state.styles || []);
 }
 

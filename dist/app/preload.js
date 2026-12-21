@@ -99,10 +99,17 @@ contextBridge.exposeInMainWorld("petHost", {
   petAsk: () => ipcRenderer.send("pet:ask"),
   /** Send what was typed; main closes the box and answers in the bubble. */
   askSend: (text) => ipcRenderer.send("ask:send", text),
+  /** The little gear opens settings directly from the input box. */
+  askOpenSettings: () => ipcRenderer.send("ask:open-settings"),
   askClose: () => ipcRenderer.send("ask:close"),
   onAskFocus: (handler) => ipcRenderer.on("ask:focus", () => handler()),
+  /** Current character name + whether the other character is online. */
+  onAskInfo: (handler) => ipcRenderer.on("ask:info", (_event, info) => handler(info)),
+  /** The pair's online state (used by the ask box to say who will pick up). */
+  onDuoState: (handler) => ipcRenderer.on("duo:state", (_event, state) => handler(state)),
   /** The pet is still answering the previous line. */
   onAskBusy: (handler) => ipcRenderer.on("ask:busy", () => handler()),
+
   /** Always-on listening: main turns it on and off with the menu switch. */
   /** A sentence the always-on listener recognised. */
   /** The ask box opens on top of the always-on listener: pause it while typing. */

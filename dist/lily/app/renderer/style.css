@@ -1,0 +1,45 @@
+/* The window is exactly the pet's size and fully transparent, so the GIF's own
+   alpha is what the user sees. Nothing here may paint a background, or the
+   "floating on the desktop" illusion breaks. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+#pet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  cursor: url("cursor-hand.png") 24 9, default;
+}
+
+#pet.dragging {
+  cursor: url("cursor-hand-click.png") 24 10, default;
+}
+
+/* Shown only when the asset folders are missing entirely. */
+#fallback {
+  color: var(--blue-300);
+  font: 13px/1.6 system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  text-align: center;
+  padding-top: 38%;
+}
+
+/* 只播一次的表情（Lurk）画在这块 canvas 上；手势仍然落在下面的 #pet。 */
+#pet-once {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}

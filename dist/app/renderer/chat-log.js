@@ -6,7 +6,7 @@ const compressBtn = document.getElementById("compress");
 const closeBtn = document.getElementById("close");
 const statusEl = document.getElementById("status");
 
-let petName = "琪露诺";
+let petName = "桌宠";
 let messages = [];
 let clearPhase = 0;
 let countdown = null;
@@ -28,7 +28,7 @@ function render() {
   if (messages.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "咱还没跟你聊过几句呢。\n左键点一下咱，就能跟咱聊天啦。";
+    empty.textContent = "还没跟" + petName + "聊过几句呢。\n左键点一下" + petName + "，就能聊天啦。";
     logEl.append(empty);
     return;
   }

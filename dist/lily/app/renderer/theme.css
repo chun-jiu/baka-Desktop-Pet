@@ -1,0 +1,26 @@
+/* 琪露诺的冷色调：雾之湖的冰蓝，配深一点的夜蓝底。
+ * 菜单用实色冰蓝，大窗口用同色系的深底，不至于整屏发亮。 */
+:root {
+  --blue-50: #f3fbff;
+  --blue-100: #e7f6ff;
+  --blue-200: #c9ecff;
+  --blue-300: #9cdcff;
+  --blue-400: #6fc9f2; /* 冰蓝，菜单和描边用 */
+  --blue-500: #4aaede;
+  --blue-600: #2c8abd;
+  --blue-700: #1f6c96;
+
+  /* 冷色夜底：设置、日历这些大窗口 */
+  --ink-900: #0a141d;
+  --ink-800: #0f1f2b;
+  --ink-700: #162b39;
+  --ink-600: #1e3a4c;
+  --ink-500: #284d62;
+
+  --text: #eaf8ff;
+  --text-muted: #96c2d8;
+  --text-on-accent: #ffffff;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+}

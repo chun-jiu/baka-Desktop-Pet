@@ -24,6 +24,7 @@ const DEFAULTS = {
     menuBalance: "查余额",
     menuCalendar: "日程…",
     menuHistory: "聊天记录",
+    menuDuo: "双宠…",
     menuSettings: "设置…",
     menuQuit: "退出",
     trayShow: "显示桌宠",

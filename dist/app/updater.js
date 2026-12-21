@@ -68,8 +68,9 @@ async function sha256(file) {
   return hash.digest("hex");
 }
 
+// 人设卡是 .md，永远不覆盖；persona.js 是程序模块，必须能更新。
 function isPersona(rel) {
-  return /(^|[\\/])persona[-_.]/i.test(rel) || /persona-card\.md$/i.test(rel);
+  return /(^|[\\/])persona[-_.][^\\/]*\.md$/i.test(rel);
 }
 
 function compareVersions(a, b) {

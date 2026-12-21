@@ -24,10 +24,11 @@ function clamp(text) {
 }
 
 /** Messages for the summarising call: old memory plus the recent thread. */
-function summariseMessages(existing, transcript) {
+function summariseMessages(existing, transcript, petName) {
   const old = String(existing || "").trim() || "（还没有）";
+  const speaker = String(petName || "桌宠") + "：";
   const recent = transcript
-    .map((m) => (m.role === "user" ? "用户：" : "琪露诺：") + m.content)
+    .map((m) => (m.role === "user" ? "用户：" : speaker) + m.content)
     .join("\n")
     .slice(-4000);
   return [

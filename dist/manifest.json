@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "notes": "",
+  "version": "1.2.2",
+  "notes": "2026-12-21 1.2.2：莉莉白独立分支上线，自动配对、自动接话、自动互聊；表情重绑、长短句更自然、新图标和莉莉白打赏码；修复待机 Cozy-CupIdle 卡住互动。",
   "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
   "files": [
     {
@@ -22,16 +22,28 @@
       "size": 790353
     },
     {
+      "path": "app/characters.js",
+      "url": "app/characters.js",
+      "sha256": "60e0e9859d8a5dd9ab2ff5057cad94eeb55dbbbb271d023a8aaae5d7d7efb0fe",
+      "size": 2017
+    },
+    {
       "path": "app/chat.js",
       "url": "app/chat.js",
       "sha256": "005138a2f955479d0db5ad1ada1e570e3d8d57f667f21fd84f0837674e856276",
       "size": 12935
     },
     {
+      "path": "app/duo.js",
+      "url": "app/duo.js",
+      "sha256": "f8e97c860f3f79c69a7ff6c414e1f19d682d442382345078c0185b300133c90d",
+      "size": 12623
+    },
+    {
       "path": "app/i18n.js",
       "url": "app/i18n.js",
-      "sha256": "bf67982b9941ea499d8b28d677d46354c7f9023f6e744f9941c94b4a22593af0",
-      "size": 5717
+      "sha256": "a09029318dede5ccc7b53ed2cb6226d0ac7064a0064317fd5c14dcb363c7af61",
+      "size": 5769
     },
     {
       "path": "app/location.js",
@@ -42,38 +54,44 @@
     {
       "path": "app/main.js",
       "url": "app/main.js",
-      "sha256": "8d714380601770a0479f5b5771f4d2d7886ea28315afcaab68223404aeb9041d",
-      "size": 127735
+      "sha256": "8dd6aba360dbdeaaa53cd21a9436e0bc9223b6262caa0a6a2b7ab0193afadb86",
+      "size": 145334
     },
     {
       "path": "app/memory.js",
       "url": "app/memory.js",
-      "sha256": "357cf91b34434f9f9233814fa12219076118b3bf7c8a67703a8bbdb2fdea86aa",
-      "size": 1521
+      "sha256": "9698d5256843b492d0e973a645a3a0d98abc7d9ad35eae984388b5d135dede86",
+      "size": 1578
+    },
+    {
+      "path": "app/natural-voice.js",
+      "url": "app/natural-voice.js",
+      "sha256": "4123955e784fa97211444576ed44f8630b684481c36b4f2fdccc99ca150ad495",
+      "size": 3737
     },
     {
       "path": "app/package.json",
       "url": "app/package.json",
-      "sha256": "eaffd22d565b1bdc9b9f9e898d9acda4a235039b4cc184504b333361a2c33d10",
-      "size": 1749
+      "sha256": "dea18acc86602d6468ed41a6d295a0ffcc4ae09950d94c4da582fe4c2f0e9496",
+      "size": 1839
     },
     {
       "path": "app/peak.js",
       "url": "app/peak.js",
-      "sha256": "10897bb3ba0c74bfae61448908b92b6c4a44939c2a3b25425e1eef140d58802f",
-      "size": 2792
+      "sha256": "87713f5f24e9ad802d3e90e3f4797822ddd26e55f7a82fa4fcc83de72f390e60",
+      "size": 2721
     },
     {
       "path": "app/persona.js",
       "url": "app/persona.js",
-      "sha256": "c83a811c38f09f344d8d8d9fc5ae29617ce0180b5df4e7a470af6a023af130cd",
-      "size": 9618
+      "sha256": "ba15e9c2a20940c2889b2618027d0849774ed974a0d918809fb846982edd1198",
+      "size": 9644
     },
     {
       "path": "app/preload.js",
       "url": "app/preload.js",
-      "sha256": "f5acb7ecaf3029ac2b526294addabb3f59486674d8a868909c2db220fca57810",
-      "size": 6497
+      "sha256": "44623a56924be36f18ac77cfb5fa77116898f90d931cfd26d3c3a2f139d74310",
+      "size": 6858
     },
     {
       "path": "app/providers.js",
@@ -84,32 +102,32 @@
     {
       "path": "app/reactions.js",
       "url": "app/reactions.js",
-      "sha256": "b8d101fc46275dbdbd38d88af73551404d259c96415b13a2d9f37f5897049401",
-      "size": 14841
+      "sha256": "9dae96650e832cb142fc376c9d31d78338f8d0f5ee39369ae59fd067e792925c",
+      "size": 13948
     },
     {
       "path": "app/renderer/ask.css",
       "url": "app/renderer/ask.css",
-      "sha256": "ac1dda115730d1c4d90116230ee5f97dd37383c310abec63eb102bcc84127f7c",
-      "size": 1708
+      "sha256": "6da8ab83d632cc5ea50240f6ae2bea5e4f721c126c186c6ad6320596f99593d2",
+      "size": 1937
     },
     {
       "path": "app/renderer/ask.html",
       "url": "app/renderer/ask.html",
-      "sha256": "5616598a52a78e213855dead909c664c85cb1c2c565e7c1586acd533d0505097",
-      "size": 654
+      "sha256": "5190141eca5837796bce7c04a57957e5eea9ed065ce8ec11f59037f09598dc07",
+      "size": 778
     },
     {
       "path": "app/renderer/ask.js",
       "url": "app/renderer/ask.js",
-      "sha256": "3cc42c23df78e7311555dbd0315c1c325dab09ff06c5fca1731d53d1b4fc2d1d",
-      "size": 1182
+      "sha256": "79cc131a6aa3626991bc189be9e907fa273a5c694feacbf7f8789db33ce1bfaf",
+      "size": 2109
     },
     {
       "path": "app/renderer/bubble-styles.css",
       "url": "app/renderer/bubble-styles.css",
-      "sha256": "37f441de9f31f53752c9e28e18b9538c253d3db849c91060c7efaa8e5e482d07",
-      "size": 2541
+      "sha256": "9b4c2d481d59b0f00a85f6fa8cda6e7c1a019c85ce952c865cd709c40c59e6ed",
+      "size": 2418
     },
     {
       "path": "app/renderer/bubble-styles.html",
@@ -120,20 +138,20 @@
     {
       "path": "app/renderer/bubble-styles.js",
       "url": "app/renderer/bubble-styles.js",
-      "sha256": "e6d83b96834266deefee6a98b6f1ae61feaf69b75ade7f531bf60a8b7613659f",
-      "size": 2607
+      "sha256": "1d703ae607a486d13777e5fe797b251c099b2e2eaa804ff329ddbee7c7ae11fb",
+      "size": 2574
     },
     {
       "path": "app/renderer/bubble.css",
       "url": "app/renderer/bubble.css",
-      "sha256": "2a3fe6c0c4ae0539ab31c4fd2e4ca3bbeea11989f0ec91a2ef169cd960e01ebf",
-      "size": 8429
+      "sha256": "3ddd466ec003c9e3a2dc68526eb5738bee79a513c455cb061c5c055ba3113730",
+      "size": 8231
     },
     {
       "path": "app/renderer/bubble.html",
       "url": "app/renderer/bubble.html",
-      "sha256": "35b0fa5af646766cba6ec1642b764d79af48767aaf700c3acc8312556af67a7c",
-      "size": 740
+      "sha256": "f367db8f9b2c8326337b25925bab02cee1122f624114a5f8fed9bdc3edad68f3",
+      "size": 722
     },
     {
       "path": "app/renderer/bubble.js",
@@ -174,8 +192,8 @@
     {
       "path": "app/renderer/chat-log.js",
       "url": "app/renderer/chat-log.js",
-      "sha256": "cc228dab3f51d3c6dad5d115969ecfc17eb540fbf9c577a8dcb40ae7ccd001c4",
-      "size": 4016
+      "sha256": "5f3f5c8b2a56f510ce54f9cdc34fd484e3d0da68132a6ee3f71452c18b74939e",
+      "size": 4028
     },
     {
       "path": "app/renderer/cursor-hand-click.png",
@@ -198,20 +216,20 @@
     {
       "path": "app/renderer/menu.css",
       "url": "app/renderer/menu.css",
-      "sha256": "d18affb5999446e49c50f97e1226a372b0cf853a0ccbdb14e0455d86ffd0db74",
-      "size": 1394
+      "sha256": "5b661bdefc1b69569ea634ed458cb77cb1915ebaceaec6b19bf948464e0ccf61",
+      "size": 1329
     },
     {
       "path": "app/renderer/menu.html",
       "url": "app/renderer/menu.html",
-      "sha256": "e158debdd836c06a62585c1f534e091ede173271f89ad09119b4d417028b5e73",
-      "size": 461
+      "sha256": "423699196b2bb99484fbd5fd44494d20d84c9ba20a441c4509a75a445cba7eed",
+      "size": 446
     },
     {
       "path": "app/renderer/menu.js",
       "url": "app/renderer/menu.js",
-      "sha256": "a36982a5d60841d2e63291c1b6ea759f7109c24532054c4c9a6d9141348fee56",
-      "size": 2086
+      "sha256": "67960f30c240be29f33254f13808cf392a4fe834f4d0e467cc6c09656ce24992",
+      "size": 2029
     },
     {
       "path": "app/renderer/pet.js",
@@ -240,8 +258,8 @@
     {
       "path": "app/renderer/style.css",
       "url": "app/renderer/style.css",
-      "sha256": "20cf2bead881b418ce4cd5d97078a0e74e3f9f99ec698eb6704e0172b35970c7",
-      "size": 1090
+      "sha256": "b42a5bf36e959a457f29ea251e04ce980d901801161057631330e14638976b9f",
+      "size": 1045
     },
     {
       "path": "app/renderer/theme.css",
@@ -252,20 +270,20 @@
     {
       "path": "app/renderer/tip.css",
       "url": "app/renderer/tip.css",
-      "sha256": "c580dafa2674e2e94e7ecf21410fe5893702a3a8243a9ddde869cbb82b60fd34",
-      "size": 1431
+      "sha256": "557a422ecc0811495ab24d0573dda78b36b241cca430b93df479de3f2c1e85db",
+      "size": 1366
     },
     {
       "path": "app/renderer/tip.html",
       "url": "app/renderer/tip.html",
-      "sha256": "b0bdceb90c7cfffb7afdbdaed8d50f3eb927331c7a7eb6964c4589351b157c9c",
-      "size": 941
+      "sha256": "8681664ebc6a52258337aa4ad13fcf5e8ef65f19b7dc6a238707957ee610946c",
+      "size": 920
     },
     {
       "path": "app/renderer/tip.js",
       "url": "app/renderer/tip.js",
-      "sha256": "6499f96443a7399c24c061e0aa1b5365d112c6390c398d014a472069f0622a43",
-      "size": 1904
+      "sha256": "1b8a63bb2ca62cd75655fc5f64874079d59d11e746067e392a12b67f9462500f",
+      "size": 1852
     },
     {
       "path": "app/schedule.js",
@@ -282,8 +300,8 @@
     {
       "path": "app/updater.js",
       "url": "app/updater.js",
-      "sha256": "2e2c68fa9ae9246f9b560bdbd886ea35338189e0080293a56e0907f3b5c4e789",
-      "size": 6957
+      "sha256": "8576317b44592c76ce609d4588e720bcf14c460df9252adf13afbf0e7503e7d7",
+      "size": 7023
     },
     {
       "path": "app/voice.js",
@@ -320,6 +338,24 @@
       "url": "native/ocr.ps1",
       "sha256": "d1b8cfe267e51ba836f3714c5dd87dc95248e009dcd1388c612648081770999e",
       "size": 1857
+    },
+    {
+      "path": "使用说明.txt",
+      "url": "%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt",
+      "sha256": "45c9dd44c63636de17d38251267f55b4ae93459ee55b51bee1eda0c7aac96dad",
+      "size": 10494
+    },
+    {
+      "path": "琪露诺表情包/ANIM_Lurk-1.webp",
+      "url": "%E7%90%AA%E9%9C%B2%E8%AF%BA%E8%A1%A8%E6%83%85%E5%8C%85/ANIM_Lurk-1.webp",
+      "sha256": "745b767b738ef1c9450575a02cfe3384a48b1131680770d4b63e15e6374db440",
+      "size": 517010
+    },
+    {
+      "path": "琪露诺表情包/ANIM_Lurk-2.webp",
+      "url": "%E7%90%AA%E9%9C%B2%E8%AF%BA%E8%A1%A8%E6%83%85%E5%8C%85/ANIM_Lurk-2.webp",
+      "sha256": "88e589136e050017abc382cbb394a130bbf22b213d7d4429a9e0a996b7259541",
+      "size": 793028
     }
   ]
 }

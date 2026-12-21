@@ -1,0 +1,181 @@
+/* Calendar window — same blue palette as the rest (see theme.css). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px 18px 22px;
+  background: var(--ink-800);
+  color: var(--text);
+  font: 13px/1.6 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bar h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--ink-600);
+  background: var(--ink-700);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bar button:hover {
+  background: var(--ink-600);
+}
+
+.week,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.week {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.cell {
+  position: relative;
+  height: 54px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell.blank {
+  cursor: default;
+}
+
+.cell .num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover .num {
+  background: var(--ink-700);
+}
+
+.cell.today .num {
+  background: var(--blue-600);
+  color: #fff;
+}
+
+.cell.selected {
+  background: rgba(93, 146, 214, 0.14);
+}
+
+/* A reminder that day: a ring around the number. */
+.cell.has-reminder .num {
+  border: 1.5px solid var(--blue-300);
+}
+
+/* A journal entry that day: a small star in the corner. */
+.cell.has-journal::after {
+  content: "★";
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  font-size: 10px;
+  color: var(--blue-300);
+}
+
+.cell.sunday .num {
+  color: #d98d8d;
+}
+
+.cell.today.sunday .num {
+  color: #fff;
+}
+
+.day {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-600);
+}
+
+.day h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue-200);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ink-700);
+}
+
+.item .when {
+  min-width: 46px;
+  color: var(--blue-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.item .what {
+  flex: 1;
+  word-break: break-word;
+}
+
+.item button {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.item button:hover {
+  color: #e88;
+}
+
+.journal {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ink-700);
+  white-space: pre-wrap;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 12px;
+}

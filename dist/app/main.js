@@ -43,10 +43,14 @@ const schedule = require("./schedule");
 const updater = require("./updater");
 const fsSync = require("node:fs");
 const { spawn } = require("node:child_process");
+const characters = require("./characters");
+const character = characters.self();
+const { DuoService } = require("./duo");
+const naturalVoice = require("./natural-voice");
 
 const DEFAULT_SKIN = "默认";
 // The reaction pack that ships with this build (next to the exe, not in the asar).
-const REACTION_DIR = "琪露诺表情包";
+const REACTION_DIR = character.reactionDir;
 const DEEPSEEK_BALANCE_URL = "https://api.deepseek.com/user/balance";
 
 // The conversation window talks to the same service as the balance check, so a
@@ -132,20 +136,21 @@ const GREETING_MS = 10000;
 
 // Keeps the config out of a Chinese-named directory: %APPDATA% is browsed by
 // humans and by backup/cleanup tools, and ASCII survives both.
-app.setPath("userData", path.join(app.getPath("appData"), "WhaleGirlPet"));
+app.setPath("userData", path.join(app.getPath("appData"), character.dataDir));
 
 // The character card is seeded into userData on first run and read from there
 // afterwards, so程序更新不会覆盖人设；换角色只改这份文件即可。
 const userPersonaCard = path.join(app.getPath("userData"), "persona-card.md");
+const bundledPersonaCard = path.join(__dirname, character.bundledCard);
 try {
   if (!fsSync.existsSync(userPersonaCard)) {
     fsSync.mkdirSync(path.dirname(userPersonaCard), { recursive: true });
-    fsSync.copyFileSync(path.join(__dirname, "persona-card.md"), userPersonaCard);
+    fsSync.copyFileSync(bundledPersonaCard, userPersonaCard);
   }
   persona.loadCard(fsSync.readFileSync(userPersonaCard, "utf8"));
 } catch (_) {
   try {
-    persona.loadCard(fsSync.readFileSync(path.join(__dirname, "persona-card.md"), "utf8"));
+    persona.loadCard(fsSync.readFileSync(bundledPersonaCard, "utf8"));
   } catch (_) {
     // No card shipped or unreadable: persona.js keeps its defaults.
   }
@@ -155,16 +160,19 @@ try {
 // unset it falls back to the executable, which in development is electron.exe —
 // so the first-run hint announced itself as "Electron". This must match the
 // appId electron-builder is configured with.
-const APP_ID = "com.xingkong.whalegirlpet";
+const APP_ID = character.appId;
 app.setAppUserModelId(APP_ID);
 
 // Taskbar and window titles read app.name, which otherwise comes from
 // package.json's ASCII "name" field. Set explicitly so the name is right in
 // development too, not only after packaging.
-const APP_NAME = "啥子桌宠";
+const APP_NAME = character.appName;
 app.setName(APP_NAME);
 
 let win = null;
+let duo = null;
+let duoRun = null;
+let duoGuestTurnController = null;
 let menuWin = null;
 let settingsWin = null;
 let tipWin = null;
@@ -540,8 +548,9 @@ function personaConfig() {
 function systemPrompt() {
   const cfg = personaConfig();
   const parts = [cfg.system];
-  if (cfg.lang === "en") parts.push("Always answer in English, keeping the Cirno persona and her short, boastful tone.");
-  if (cfg.lang === "ja") parts.push("常に日本語で、チルノの口調と短くて威張った感じを保って答えてください。");
+  if (cfg.lang === "en") parts.push(character.enVoice);
+  if (cfg.lang === "ja") parts.push(character.jaVoice);
+  parts.push(naturalVoice.forLanguage(cfg.lang));
   const now = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   parts.push(
@@ -556,7 +565,7 @@ function systemPrompt() {
   }
   if (config.autoReaction !== false) {
     parts.push(
-      `说完话，另起一行写 <mood>标签</mood>，从这些里挑一个最贴切的：${moodLabels()}。这一行给程序看，用户不会看到，也不要解释。`
+      `说完话，另起一行写 <mood>标签</mood>，从这些里挑一个最贴切的：${moodLabels()}。这一行给程序看，用户不会看到，也不要解释。\n「嘲笑」只在用户自嘲、说了傻话或故意耍宝时跟着笑一下用；普通开心不要选它。`
     );
   }
   return parts.join("\n\n");
@@ -766,7 +775,7 @@ async function generateIdleLine() {
             personaConfig().linePrompt("idle"),
             memoryText ? "你记得关于这个人的事：\n" + memoryText : "",
             "现在是 " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }) + "。",
-            "最后另起一行写 <mood>标签</mood>，从这些里挑一个：" + moodLabels() + "。这一行不会给用户看。"
+            "最后另起一行写 <mood>标签</mood>，从这些里挑一个：" + moodLabels() + "。这一行不会给用户看。\n「嘲笑」只在用户自嘲、说了傻话或故意耍宝时跟着笑一下用；普通开心不要选它。"
           ]
             .filter(Boolean)
             .join("\n\n")
@@ -1066,7 +1075,7 @@ async function maybeSummarise() {
   try {
     const { text } = await chat.complete({
       apiKey,
-      messages: memory.summariseMessages(memoryText, recent),
+      messages: memory.summariseMessages(memoryText, recent, personaConfig().name),
       maxTokens: 320,
       model: providerModel(),
       protocol: providerProtocol(),
@@ -1151,7 +1160,7 @@ async function refreshCatalog() {
 // ---------------------------------------------------------------------------
 function anchorBounds(size) {
   const { workArea } = screen.getPrimaryDisplay();
-  const x = Math.round(workArea.x + workArea.width - size - EDGE_MARGIN);
+  const x = Math.round(workArea.x + workArea.width - size - EDGE_MARGIN + (character.anchorOffsetX || 0));
   const y = Math.round(workArea.y + workArea.height - size - EDGE_MARGIN);
   // Clamp so a misreported work area can never push the pet off-screen.
   return {
@@ -1932,7 +1941,7 @@ function openSettings(focusKeyField) {
     height: Math.min(780, workArea.height - 80),
     resizable: false,
     maximizable: false,
-    title: "啥子桌宠 · " + (personaConfig().copy.windowSettings || "设置"),
+    title: APP_NAME + " · " + (personaConfig().copy.windowSettings || "设置"),
     icon: bundledAsset("icon.ico"),
     backgroundColor: "#0f1f2b",
     autoHideMenuBar: true,
@@ -1962,7 +1971,7 @@ let replyTyping = false;
 
 function askBounds() {
   const p = win.getBounds();
-  const width = 380;
+  const width = 430;
   const height = 56;
   const { workArea } = screen.getDisplayNearestPoint({
     x: p.x + Math.round(p.width / 2),
@@ -2000,7 +2009,10 @@ function createAskWindow() {
   askWin.setAlwaysOnTop(true, "screen-saver");
   askWin.loadFile(path.join(__dirname, "renderer", "ask.html"));
   askWin.webContents.on("did-finish-load", () => {
-    if (askWin && !askWin.isDestroyed()) askWin.webContents.send("ask:focus");
+    if (!askWin || askWin.isDestroyed()) return;
+    askWin.webContents.send("ask:focus");
+    sendAskInfo();
+    broadcastDuoState();
   });
   askWin.on("blur", () => {
     // A blur that lands while the window is still appearing is not a click elsewhere.
@@ -2021,6 +2033,8 @@ function openAsk() {
   askWin.show();
   askWin.focus();
   askWin.webContents.send("ask:focus");
+  sendAskInfo();
+  broadcastDuoState();
 }
 
 function closeAsk() {
@@ -2172,6 +2186,7 @@ function failReplyBubble(text) {
  * The screenshot is deleted as soon as it has been read.
  */
 const CHAT_TIMEOUT_MS = 60 * 1000;
+const DUO_INTENT_TIMEOUT_MS = 20 * 1000;
 
 async function observeScreen() {
   if (screenBusy) return;
@@ -2200,7 +2215,7 @@ async function observeScreen() {
       content: [
         {
           type: "text",
-          text: "（用户刚截了一张屏幕给你看）用一两句话说说他在干什么、屏幕上有什么值得注意的。不要复述所有文字，也不要猜不出来的东西。屏幕右下角/边缘如果出现你自己这只桌宠，那是你自己，不要把它当成用户在看的画面内容来描述。"
+          text: "（用户刚截了一张屏幕给你看）看情况用一两句话说说他在干什么、屏幕上有什么值得注意的，不用面面俱到。不要复述所有文字，也不要猜不出来的东西。屏幕右下角/边缘如果出现你自己这只桌宠，那是你自己，不要把它当成用户在看的画面内容来描述。"
         },
         { type: "image_url", image_url: { url: "data:image/jpeg;base64," + shot.jpeg.toString("base64") } }
       ]
@@ -2279,7 +2294,7 @@ function openChatLog() {
     minWidth: 420,
     minHeight: 380,
     maximizable: false,
-    title: "啥子桌宠 · " + (personaConfig().copy.windowHistory || "聊天记录"),
+    title: APP_NAME + " · " + (personaConfig().copy.windowHistory || "聊天记录"),
     icon: bundledAsset("icon.ico"),
     backgroundColor: "#0f1f2b",
     autoHideMenuBar: true,
@@ -2309,7 +2324,7 @@ function openCalendar() {
     height: 660,
     minWidth: 420,
     minHeight: 420,
-    title: "啥子桌宠 · " + (personaConfig().copy.windowCalendar || "日程与日记"),
+    title: APP_NAME + " · " + (personaConfig().copy.windowCalendar || "日程与日记"),
     icon: bundledAsset("icon.ico"),
     backgroundColor: "#0f1f2b",
     autoHideMenuBar: true,
@@ -2327,20 +2342,71 @@ function openCalendar() {
   });
 }
 
-async function sendChat(text) {
+async function sendChat(text, options) {
   const message = typeof text === "string" ? text.trim() : "";
   if (!message) return;
   if (chatAbort) return;
   if (!win || win.isDestroyed()) return;
+  const opts = options || {};
+  const fromPeer = Boolean(opts.fromPeer);
+  const peerName = String(
+    opts.peerName ||
+      (duo && duo.status().peer ? duo.status().peer.name : "") ||
+      "对方"
+  );
 
   const apiKey = hasApiKey() ? getApiKey() : null;
   if (!apiKey) {
-    showBubble("先给我填个 API Key 吧，在右键菜单里。", 9000);
-    openSettings(true);
+    if (!fromPeer) {
+      showBubble("先给我填个 API Key 吧，点输入框旁边的小齿轮就行。", 9000);
+      openSettings(true);
+    }
     return;
   }
 
-  const messages = [...chatPrompt(), { role: "user", content: message }];
+  // 用户说“你们俩聊/讨论一下…” → 自动开头 3–8 回合。
+  if (!fromPeer && looksLikeDuoDiscussion(message)) {
+    const intentController = new AbortController();
+    const intentTimeout = setTimeout(() => intentController.abort(), DUO_INTENT_TIMEOUT_MS);
+    chatAbort = intentController;
+    let intent = null;
+    try {
+      intent = await detectDuoDiscussionIntent(message, apiKey, intentController.signal);
+    } catch (_) {
+      intent = null;
+    } finally {
+      clearTimeout(intentTimeout);
+      if (chatAbort === intentController) chatAbort = null;
+    }
+    if (intent && intent.discuss) {
+      const started = startDuoChat({ topic: intent.topic, rounds: intent.rounds });
+      if (started.ok) {
+        return;
+      }
+      showBubble("现在没法让两个人一起聊：" + (started.error || "稍后再试"), 9000);
+      return;
+    }
+  }
+
+  const prompt = chatPrompt();
+  if (fromPeer) {
+    const hostReply = String(opts.hostReply || "").trim().slice(0, 600);
+    prompt[0] = {
+      role: "system",
+      content:
+        String(prompt[0].content || "") +
+        "\n\n【自动接话】你刚才在旁边听见了用户对「" +
+        peerName +
+        "」说话，而且「" +
+        peerName +
+        "」已经回答：" +
+        (hostReply ? "「" + hostReply + "」" : "（没拿到完整回答）") +
+        "。现在轮到你自然接一句：可以直接回应用户，也可以顺着「" +
+        peerName +
+        "」的话补充、打岔或反驳。别复述对方的话，别替对方或用户回答，别解释规则；像朋友聊天一样，长短句都行，不必每句都说满。"
+    };
+  }
+  const messages = [...prompt, { role: "user", content: message }];
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
   chatAbort = controller;
@@ -2392,6 +2458,15 @@ async function sendChat(text) {
     });
     pushChatMessage("user", message);
     await finishReply(reply);
+
+    // 同一个问题，另一个角色在线时自动接一句；接完才放开输入。
+    if (!fromPeer) {
+      const peer = duo && duo.status().connected ? duo.status().peer : null;
+      if (peer) {
+        const replyText = String(splitMood(reply).text || "").trim();
+        await requestPeerFollowup(message, replyText, peer.name, controller.signal);
+      }
+    }
   } catch (err) {
     if (err && err.name === "AbortError") failReplyBubble("算了，不说了。");
     else failReplyBubble(err && err.message ? err.message : "出了点问题，再说一次？");
@@ -2399,6 +2474,353 @@ async function sendChat(text) {
     clearTimeout(timeout);
     if (chatAbort === controller) chatAbort = null;
   }
+}
+
+/** Quick gate before asking the model whether the user wants the two pets to talk. */
+function looksLikeDuoDiscussion(text) {
+  const s = String(text || "");
+  if (!s) return false;
+  const pair = /你们|你俩|你两|两位|二位|互相|彼此|双方|两人|两个(?:人|角色|桌宠|家伙|小可爱|妖精)|她俩|她们俩|她们|他们|琪露诺.*莉莉白|莉莉白.*琪露诺/.test(s) || /\b(you two|you both|both of you|each other)\b/i.test(s);
+  const talk = /聊|聊天|讨论|商量|对话|谈谈|说说|讲讲|辩论|探讨|争一争|争论|合计|研究|交流|认识|打招呼|介绍|夸|吐槽|拌嘴|对谈/.test(s) || /\b(chat|talk|discuss|debate|converse)\b/i.test(s);
+  return pair && talk;
+}
+
+/** Read {discuss, topic, rounds} out of the classifier's small JSON answer. */
+function parseDuoIntent(raw) {
+  let s = String(raw || "").trim();
+  s = s.replace(/^`{0,3}(?:json)?\s*/i, "").replace(/\s*`{0,3}$/, "").trim();
+  const match = s.match(/\{[\s\S]*\}/);
+  if (!match) return null;
+  try {
+    const obj = JSON.parse(match[0]);
+    if (!(obj.discuss === true || obj.discuss === "true")) return { discuss: false };
+    let rounds = Math.round(Number(obj.rounds));
+    if (!Number.isFinite(rounds)) rounds = 4;
+    rounds = Math.max(3, Math.min(8, rounds));
+    return { discuss: true, topic: String(obj.topic || "").trim().slice(0, 120), rounds };
+  } catch (_) {
+    return null;
+  }
+}
+
+async function detectDuoDiscussionIntent(message, apiKey, signal) {
+  const system = [
+    "你是一个只做判断的小分类器，不要扮演角色，也不要回复用户。",
+    "判断用户这句话是不是想让两个桌宠（琪露诺和莉莉白）彼此聊天、讨论、辩论或商量。",
+    "只有当用户想让他们两个人互相说时，discuss 才是 true；只是问其中一个人、让其中一个转告另一个、比较他们、或只叫其中一个做事，discuss 是 false。",
+    "只输出一个 JSON 对象，不要 Markdown、不要解释。字段：discuss（true 或 false）、topic（字符串）、rounds（3 到 8 的整数）。",
+    "topic 用一句短语概括要聊的话题，最多 30 字；没有明确话题就留空。",
+    "rounds 是一来一回算一回合；用户指定了就照用（夹到 3 到 8），没指定就按话题选一个 3 到 8 的回合数。"
+  ].join("\n");
+  const result = await chat.complete({
+    apiKey,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: "用户说：" + message }
+    ],
+    maxTokens: 120,
+    model: providerModel(),
+    protocol: providerProtocol(),
+    baseUrl: providerBaseUrl(),
+    signal
+  });
+  const parsed = parseDuoIntent(result && result.text);
+  if (!parsed) return null;
+  if (!parsed.discuss) return { discuss: false };
+  return { discuss: true, topic: parsed.topic || message.slice(0, 120), rounds: parsed.rounds };
+}
+
+/** The addressed pet has answered. Ask the other one to pick up the thread. */
+async function requestPeerFollowup(message, replyText, peerName, signal) {
+  if (!duo || !duo.status().connected) return;
+  let res;
+  try {
+    res = await duo.sendPeerChat(message, { hostReply: replyText }, { signal, timeoutMs: 120000 });
+  } catch (err) {
+    res = { ok: false, error: (err && err.message) || "没连上" };
+  }
+  if (res && res.ok) return;
+  if (signal && signal.aborted) return;
+  const reason = res && res.busy ? "对方正在回上一句" : (res && res.error) || "暂时没连上";
+  notify(APP_NAME + " · 双宠同聊", "「" + peerName + "」没接上话：" + reason);
+}
+
+// ---------------------------------------------------------------------------
+// Dual characters (two instances, loopback pairing)
+// ---------------------------------------------------------------------------
+
+function duoStateSnapshot() {
+  const base = duo
+    ? duo.status()
+    : { self: { id: character.id, name: personaConfig().name }, peer: null, connected: false };
+  return { self: base.self, peer: base.peer, connected: base.connected };
+}
+
+function sendAskInfo() {
+  if (!askWin || askWin.isDestroyed()) return;
+  const state = duoStateSnapshot();
+  askWin.webContents.send("ask:info", {
+    name: state.self.name,
+    connected: state.connected,
+    peer: state.peer
+  });
+}
+
+function broadcastDuoState() {
+  if (!askWin || askWin.isDestroyed()) return;
+  const state = duoStateSnapshot();
+  askWin.webContents.send("duo:state", {
+    self: state.self,
+    peer: state.peer,
+    connected: state.connected
+  });
+}
+
+function handleDuoChange() {
+  broadcastDuoState();
+}
+
+async function handlePeerChat(payload) {
+  const message = String((payload && payload.message) || "").trim();
+  const fromName = String((payload && payload.fromName) || "对方");
+  if (!message) return { ok: false, error: "空消息" };
+  if (!hasApiKey()) return { ok: false, error: "还没配置 API Key" };
+  if (chatAbort || (duoRun && duoRun.running)) {
+    return { ok: false, busy: true, error: "我现在正忙" };
+  }
+  const state = duo && duo.status();
+  if (state && state.conversation && state.conversation.hostId !== character.id) {
+    return { ok: false, busy: true, error: "正在双宠互聊" };
+  }
+  try {
+    await sendChat(message, {
+      fromPeer: true,
+      peerName: fromName,
+      hostReply: String((payload && payload.hostReply) || "")
+    });
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err && err.message) || "没接上话" };
+  }
+}
+
+async function generateDuoTurn({ topic, transcript, peerName, signal }) {
+  const apiKey = hasApiKey() ? getApiKey() : "";
+  if (!apiKey) throw new Error("还没配置 API Key");
+  const selfName = personaConfig().name;
+  const other = String(
+    peerName || (duo && duo.status().peer ? duo.status().peer.name : "") || "对方"
+  );
+  const history = (Array.isArray(transcript) ? transcript : []).slice(-14);
+  const lines = history.length
+    ? history.map((item) => (item.speaker || "对方") + "：" + String(item.text || "")).join("\n")
+    : "（你们还没有开口）";
+  const rules = [
+    "【双宠互聊】你现在是在和「" + other + "」聊天，不是在回答用户。",
+    "保持你自己的身份和口吻，只说你自己的话；不要替「" + other + "」说话，不要猜对方说了什么，不要复述规则，也不要提自己是 AI 或语言模型。",
+    "你们都是住在用户桌面上的角色，彼此认识；用户可能在一旁看着。",
+    "长短句混着来：有时一句话带过，有时多说一两句；不必每次都写满，最多一百字。不要写旁白、动作、括号、列表或 Markdown。",
+    topic ? "用户给的话题：" + topic : "没有指定话题，随便聊聊。"
+  ].join("\n");
+  const system = systemPrompt() + "\n\n" + rules;
+  const userContent = "以下是刚才的对话：\n" + lines + "\n\n现在轮到你（" + selfName + "）说下一句。";
+  const result = await chat.complete({
+    apiKey,
+    messages: [
+      { role: "system", content: system },
+      { role: "user", content: userContent }
+    ],
+    maxTokens: 260,
+    model: providerModel(),
+    protocol: providerProtocol(),
+    baseUrl: providerBaseUrl(),
+    signal
+  });
+  const raw = String((result && result.text) || "").trim();
+  const parsed = splitMood(raw);
+  let text = String(parsed.text || "").replace(/\s+/g, " ").trim();
+  if (!text) throw new Error("没有说出下一句");
+  if (text.length > 160) text = text.slice(0, 160) + "…";
+  return { text, mood: moodKeyForLabel(parsed.label) || "" };
+}
+
+async function generateAndShowDuoLine({ topic, transcript, peerName }, signal) {
+  beginReplyBubble();
+  try {
+    const line = await generateDuoTurn({ topic, transcript, peerName, signal });
+    const shown = line.text.length > 220 ? line.text.slice(0, 220) + "…" : line.text;
+    endReplyBubble(shown);
+    if (line.mood) setExpression(line.mood, { revertMs: 30000 });
+    return line;
+  } catch (err) {
+    if ((err && err.name === "AbortError") || (signal && signal.aborted)) {
+      if (replyTyping) failReplyBubble("好，先聊到这里。");
+    } else if (replyTyping) {
+      failReplyBubble("我没接上话……");
+    }
+    throw err;
+  }
+}
+
+async function handlePeerTurn(payload, req, res) {
+  if (!duo || !duo.status().connected) return { ok: false, error: "对方不在线" };
+  if (!hasApiKey()) return { ok: false, error: "还没配置 API Key" };
+  if (chatAbort || (duoRun && duoRun.running)) {
+    return { ok: false, busy: true, error: "我现在正忙" };
+  }
+  const controller = new AbortController();
+  chatAbort = controller;
+  duoGuestTurnController = controller;
+  const onClose = () => {
+    if (!res.writableEnded) controller.abort();
+  };
+  res.on("close", onClose);
+  try {
+    const line = await generateAndShowDuoLine(
+      {
+        topic: payload && payload.topic,
+        transcript: payload && payload.transcript,
+        peerName: (payload && payload.peerName) || (duo.status().peer ? duo.status().peer.name : "对方")
+      },
+      controller.signal
+    );
+    return { ok: true, text: line.text, mood: line.mood };
+  } catch (err) {
+    if (err && err.name === "AbortError") return { ok: false, error: "已中断", aborted: true };
+    return { ok: false, error: (err && err.message) || "没接上话" };
+  } finally {
+    res.removeListener("close", onClose);
+    if (chatAbort === controller) chatAbort = null;
+    if (duoGuestTurnController === controller) duoGuestTurnController = null;
+  }
+}
+
+function handlePeerStop() {
+  if (duoGuestTurnController) {
+    try { duoGuestTurnController.abort(); } catch (_) {}
+  }
+}
+
+function duoPause(run, text) {
+  const ms = Math.max(1000, Math.min(4500, 700 + String(text || "").length * 45));
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      run.controller.signal.removeEventListener("abort", done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    run.controller.signal.addEventListener("abort", done, { once: true });
+  });
+}
+
+function startDuoChat(payload) {
+  const topic = String((payload && payload.topic) || "").trim().slice(0, 120);
+  let rounds = Number(payload && payload.rounds);
+  if (!Number.isFinite(rounds)) rounds = 4;
+  rounds = Math.max(3, Math.min(8, Math.round(rounds)));
+  const status = duo ? duo.status() : null;
+  if (!status || !status.connected) return { ok: false, error: "另一个角色还没上线" };
+  if (chatAbort) return { ok: false, error: "现在正忙，等我说完这句" };
+  if (duoRun && duoRun.running) return { ok: false, error: "已经在互聊了" };
+  if (!hasApiKey()) return { ok: false, error: "先给我配一下 API Key" };
+  if (!duo.beginConversation()) return { ok: false, error: "另一个角色正在互聊" };
+  const controller = new AbortController();
+  chatAbort = controller;
+  const run = {
+    running: true,
+    stopping: false,
+    controller,
+    topic,
+    rounds,
+    transcript: [],
+    selfId: character.id,
+    selfName: personaConfig().name,
+    peerId: status.peer.id,
+    peerName: status.peer.name,
+    error: "",
+    startedAt: Date.now()
+  };
+  duoRun = run;
+  broadcastDuoState();
+  runDuoConversation(run).catch(() => {});
+  return { ok: true };
+}
+
+async function runDuoConversation(run) {
+  try {
+    for (let i = 0; i < run.rounds; i += 1) {
+      if (run.controller.signal.aborted) break;
+      const mine = await generateAndShowDuoLine(
+        { topic: run.topic, transcript: run.transcript, peerName: run.peerName },
+        run.controller.signal
+      );
+      if (run.controller.signal.aborted) break;
+      run.transcript.push({
+        speakerId: run.selfId,
+        speaker: run.selfName,
+        text: mine.text,
+        mood: mine.mood,
+        ts: Date.now()
+      });
+      broadcastDuoState();
+      await duoPause(run, mine.text);
+      if (run.controller.signal.aborted) break;
+      const guest = await duo.requestPeerTurn(
+        { topic: run.topic, transcript: run.transcript, peerName: run.selfName },
+        { signal: run.controller.signal, timeoutMs: 120000 }
+      );
+      if (run.controller.signal.aborted) break;
+      if (!guest || !guest.ok) throw new Error((guest && guest.error) || "对方没接上话");
+      const reply = String(guest.text || "").trim();
+      if (!reply) throw new Error("对方没有说话");
+      run.transcript.push({
+        speakerId: run.peerId,
+        speaker: run.peerName,
+        text: reply,
+        mood: guest.mood || "",
+        ts: Date.now()
+      });
+      broadcastDuoState();
+      await duoPause(run, reply);
+    }
+  } catch (err) {
+    if (run.controller.signal.aborted) {
+      if (!run.error) run.error = "先聊到这里。";
+    } else {
+      run.error = (err && err.message) || "聊不下去了。";
+    }
+  } finally {
+    run.running = false;
+    run.stopping = false;
+    if (chatAbort === run.controller) chatAbort = null;
+    if (duo) duo.endConversation();
+    broadcastDuoState();
+  }
+}
+
+function stopDuoChat() {
+  if (!duoRun || !duoRun.running) return { ok: true };
+  duoRun.stopping = true;
+  if (!duoRun.error) duoRun.error = "先聊到这里。";
+  try { duoRun.controller.abort(); } catch (_) {}
+  if (duo) duo.sendPeerStop().catch(() => {});
+  broadcastDuoState();
+  return { ok: true };
+}
+
+function startDuoService() {
+  if (duo) return;
+  duo = new DuoService({
+    id: character.id,
+    name: personaConfig().name,
+    presenceDir: path.join(app.getPath("appData"), "WhaleGirlPetDuo"),
+    onPeerChat: handlePeerChat,
+    onPeerTurn: handlePeerTurn,
+    onPeerStop: handlePeerStop,
+    onChange: handleDuoChange
+  });
+  duo.start().then(() => broadcastDuoState()).catch(() => {});
 }
 
 /**
@@ -2419,7 +2841,7 @@ function openTip() {
     height: 540,
     resizable: false,
     maximizable: false,
-    title: "啥子桌宠 · " + (personaConfig().copy.windowTip || personaConfig().copy.tipTitle || "请我喝杯奶茶"),
+    title: APP_NAME + " · " + (personaConfig().copy.windowTip || personaConfig().copy.tipTitle || "请我喝杯奶茶"),
     icon: bundledAsset("icon.ico"),
     backgroundColor: "#0f1f2b",
     autoHideMenuBar: true,
@@ -2478,7 +2900,7 @@ async function sayIntent(intent, data = {}, moods = null, opts = {}) {
     showBubble(text, 12000);
   } else {
     const title = intent === "balance_low" ? "余额不足" : "提醒";
-    notify("啥子桌宠 · " + title, text);
+    notify(APP_NAME + " · " + title, text);
   }
 }
 
@@ -2496,7 +2918,7 @@ async function generatePersonaLine(intent, data) {
           role: "system",
           content:
             personaConfig().linePrompt(intent, data) +
-            "\n\n最后另起一行写 <mood>标签</mood>，从这些里挑一个：" + moodLabels() + "。这一行不会给用户看。"
+            "\n\n最后另起一行写 <mood>标签</mood>，从这些里挑一个：" + moodLabels() + "。这一行不会给用户看。\n「嘲笑」只在用户自嘲、说了傻话或故意耍宝时跟着笑一下用；普通开心不要选它。"
         },
         { role: "user", content: "（现在就说这一句）" }
       ],
@@ -2560,7 +2982,7 @@ function openStyles() {
     minWidth: 520,
     minHeight: 420,
     maximizable: false,
-    title: "啥子桌宠 · " + (personaConfig().copy.windowStyles || "气泡样式"),
+    title: APP_NAME + " · " + (personaConfig().copy.windowStyles || "气泡样式"),
     icon: bundledAsset("icon.ico"),
     backgroundColor: "#16232d",
     autoHideMenuBar: true,
@@ -2624,7 +3046,7 @@ async function showBalance({ silent = false } = {}) {
     if (petCanSpeak()) {
       showBubble(line);
     } else {
-      notify("啥子桌宠 · 余额", line);
+      notify(APP_NAME + " · 余额", line);
     }
   } catch (err) {
     if (silent) return;
@@ -2633,7 +3055,7 @@ async function showBalance({ silent = false } = {}) {
     if (petCanSpeak()) {
       showBubble(line, 9000);
     } else {
-      notify("啥子桌宠 · 余额查询失败", line);
+      notify(APP_NAME + " · 余额查询失败", line);
     }
   }
 }
@@ -2974,11 +3396,11 @@ function registerIpc() {
     }
     refreshTray();
     const copy = personaConfig().copy;
-    if (settingsWin && !settingsWin.isDestroyed()) settingsWin.setTitle("啥子桌宠 · " + (copy.windowSettings || "设置"));
-    if (calendarWin && !calendarWin.isDestroyed()) calendarWin.setTitle("啥子桌宠 · " + (copy.windowCalendar || "日程与日记"));
-    if (chatLogWin && !chatLogWin.isDestroyed()) chatLogWin.setTitle("啥子桌宠 · " + (copy.windowHistory || "聊天记录"));
-    if (stylesWin && !stylesWin.isDestroyed()) stylesWin.setTitle("啥子桌宠 · " + (copy.windowStyles || "气泡样式"));
-    if (tipWin && !tipWin.isDestroyed()) tipWin.setTitle("啥子桌宠 · " + (copy.windowTip || copy.tipTitle || "请我喝杯奶茶"));
+    if (settingsWin && !settingsWin.isDestroyed()) settingsWin.setTitle(APP_NAME + " · " + (copy.windowSettings || "设置"));
+    if (calendarWin && !calendarWin.isDestroyed()) calendarWin.setTitle(APP_NAME + " · " + (copy.windowCalendar || "日程与日记"));
+    if (chatLogWin && !chatLogWin.isDestroyed()) chatLogWin.setTitle(APP_NAME + " · " + (copy.windowHistory || "聊天记录"));
+    if (stylesWin && !stylesWin.isDestroyed()) stylesWin.setTitle(APP_NAME + " · " + (copy.windowStyles || "气泡样式"));
+    if (tipWin && !tipWin.isDestroyed()) tipWin.setTitle(APP_NAME + " · " + (copy.windowTip || copy.tipTitle || "请我喝杯奶茶"));
     return {
       language: config.language || "zh",
       web: config.web !== false,
@@ -3096,14 +3518,14 @@ function registerIpc() {
         raw = chatMessages
           .slice(-6)
           .map((msg) =>
-            (msg.role === "user" ? "用户说：" : "咱说：") +
+            (msg.role === "user" ? "用户说：" : "桌宠说：") +
             String(msg.content).replace(/\s+/g, " ").slice(0, 60)
           )
           .join("；");
       }
       const summary = String(raw).replace(/\s+/g, " ").trim().slice(0, 160);
       if (!summary) return { ok: false, error: "没有可压缩的内容" };
-      chatMessages = [{ role: "assistant", content: "（咱记得之前聊过：" + summary + "）", ts: Date.now() }];
+      chatMessages = [{ role: "assistant", content: "（我记得之前聊过：" + summary + "）", ts: Date.now() }];
       messagesSinceSummary = 0;
       await saveChatHistory();
       return { ok: true, summary, before, after: 1 };
@@ -3252,7 +3674,7 @@ function registerIpc() {
     hideBubble();
   });
 
-  ipcMain.handle("bubble:styles", () => ({ current: bubbleStyle(), styles: BUBBLE_STYLES }));
+  ipcMain.handle("bubble:styles", () => ({ current: bubbleStyle(), styles: BUBBLE_STYLES, sample: character.bubbleSample }));
 
   ipcMain.on("bubble:set-style", (_e, id) => {
     // The id arrives from a renderer, so it is checked rather than trusted: it
@@ -3312,8 +3734,20 @@ function registerIpc() {
   });
 
   // --- quick ask ---
-  ipcMain.on("ask:send", (_e, text) => {
+  ipcMain.on("ask:send", (_e, payload) => {
     noteInteraction();
+    const text = typeof payload === "string" ? payload : String((payload && payload.text) || "");
+    // An auto discussion can be interrupted without a window: say "停".
+    if (chatAbort && duoRun && duoRun.running) {
+      const stopWanted =
+        text.trim().length <= 30 &&
+        /别聊|不聊|不要聊|先停|停下|停一停|停止|够了|可以了|结束|算了|^停/.test(text);
+      if (stopWanted) {
+        closeAsk();
+        stopDuoChat();
+        return;
+      }
+    }
     // Refuse rather than swallow: the box stays open with the text still in it.
     if (chatAbort) {
       if (askWin && !askWin.isDestroyed()) askWin.webContents.send("ask:busy");
@@ -3324,6 +3758,10 @@ function registerIpc() {
   });
 
   ipcMain.on("ask:close", () => closeAsk());
+  ipcMain.on("ask:open-settings", () => {
+    closeAsk();
+    openSettings(false);
+  });
 
 }
 
@@ -3407,9 +3845,10 @@ if (!app.requestSingleInstanceLock()) {
     setInterval(holdPetOnTop, TOPMOST_REASSERT_MS);
 
     tray = new Tray(trayIconImage());
-    tray.setToolTip("啥子桌宠");
+    tray.setToolTip(character.name + " · " + APP_NAME);
     refreshTray();
     tray.on("click", () => toggleHidden());
+    startDuoService();
 
     // Tell a first-time user how to reach the menu. Nothing else in the app
     // hints that a right-click or a tray icon exists, and without this the pet
@@ -3450,6 +3889,16 @@ if (!app.requestSingleInstanceLock()) {
     if (fullscreenWatch) {
       fullscreenWatch.kill();
       fullscreenWatch = null;
+    }
+    if (duoRun && duoRun.running) {
+      try { duoRun.controller.abort(); } catch (_) {}
+    }
+    if (duoGuestTurnController) {
+      try { duoGuestTurnController.abort(); } catch (_) {}
+    }
+    if (duo) {
+      duo.stop().catch(() => {});
+      duo = null;
     }
   });
 

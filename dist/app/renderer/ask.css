@@ -112,3 +112,17 @@ button {
 .send:hover {
   background: var(--blue-500);
 }
+
+ .gear {
+   width: 30px;
+   border: 1px solid var(--ink-500);
+   background: transparent;
+   color: var(--blue-200);
+   font-size: 15px;
+   line-height: 1;
+ }
+
+ .gear:hover {
+   border-color: var(--blue-500);
+   color: #fff;
+ }
