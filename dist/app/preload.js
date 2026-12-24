@@ -110,14 +110,6 @@ contextBridge.exposeInMainWorld("petHost", {
   /** The pet is still answering the previous line. */
   onAskBusy: (handler) => ipcRenderer.on("ask:busy", () => handler()),
 
-  /** Always-on listening: main turns it on and off with the menu switch. */
-  /** A sentence the always-on listener recognised. */
-  /** The ask box opens on top of the always-on listener: pause it while typing. */
-  /** The answer is done; the follow-up window starts counting. */
-  /** A reply is in flight; the listener must not capture over it. */
   /** Typed, not streamed: the bubble reveals it character by character. */
-  onBubbleType: (handler) => ipcRenderer.on("bubble:type", (_event, msg) => handler(msg)),
-
-  /** One 16 kHz mono WAV; resolves with the recognised text. */
-
+  onBubbleType: (handler) => ipcRenderer.on("bubble:type", (_event, msg) => handler(msg))
 });

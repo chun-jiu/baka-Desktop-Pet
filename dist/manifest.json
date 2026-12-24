@@ -1,6 +1,6 @@
 {
-  "version": "1.2.4",
-  "notes": "2026-12-21 1.2.4：放宽双宠自动互聊触发——单说“你们”等双人指代也会让两只一起聊，不再要求“你们俩”或讨论字样；修复 1.2.3 触发过窄。含 1.2.2 的莉莉白独立分支、自动配对、自动接话、表情重绑与待机修复。",
+  "version": "1.2.5",
+  "notes": "2026-12-24 1.2.5：优化代码和人设卡——修复 persona 覆盖逻辑、卡片占位符与低余额兜底文案（莉莉白不再说“咱”），清理已移除的语音/旧表情包文案，聊天压缩改用角色名；两张人设卡补充说话节奏、短句示例与桌宠能力说明。含 1.2.4 的双分支、自动配对、自动接话、自动互聊与表情绑定。",
   "page": "https://github.com/chun-jiu/baka-Desktop-Pet",
   "files": [
     {
@@ -36,14 +36,14 @@
     {
       "path": "app/duo.js",
       "url": "app/duo.js",
-      "sha256": "f8e97c860f3f79c69a7ff6c414e1f19d682d442382345078c0185b300133c90d",
-      "size": 12623
+      "sha256": "081e85d014f4ae2adaebc8baf0c389c1209f78814c1256cbaa206dd3e525bf03",
+      "size": 12414
     },
     {
       "path": "app/i18n.js",
       "url": "app/i18n.js",
-      "sha256": "a09029318dede5ccc7b53ed2cb6226d0ac7064a0064317fd5c14dcb363c7af61",
-      "size": 5769
+      "sha256": "4ef307057740c888aed2889becadadebe4a5869a38e641e3803712ded1bbdca3",
+      "size": 5388
     },
     {
       "path": "app/location.js",
@@ -54,14 +54,14 @@
     {
       "path": "app/main.js",
       "url": "app/main.js",
-      "sha256": "3a82d67b7ed288d0d07087188dcca72d2eda7258fd571ea3c55726f9e61262e7",
-      "size": 145262
+      "sha256": "fc035b5dfb0c18ba904f1f65dfcd839e3d813d95f1b05e61ff4ced6af7b24580",
+      "size": 145220
     },
     {
       "path": "app/memory.js",
       "url": "app/memory.js",
-      "sha256": "9698d5256843b492d0e973a645a3a0d98abc7d9ad35eae984388b5d135dede86",
-      "size": 1578
+      "sha256": "6fd502908f2bb2f8b543c8d3ab08afac6007b0c4c67a84f08c99fdd16d834373",
+      "size": 1580
     },
     {
       "path": "app/natural-voice.js",
@@ -72,7 +72,7 @@
     {
       "path": "app/package.json",
       "url": "app/package.json",
-      "sha256": "ed6b52e293c3353852a1e0c4bb19408dcb1ca76f4052ff6cc19456e73b3e64f6",
+      "sha256": "52efd4541a291b94e68ee3c9908a73e5bd45defa6e7547dca1a9d4476ab300dc",
       "size": 1839
     },
     {
@@ -84,14 +84,14 @@
     {
       "path": "app/persona.js",
       "url": "app/persona.js",
-      "sha256": "ba15e9c2a20940c2889b2618027d0849774ed974a0d918809fb846982edd1198",
-      "size": 9644
+      "sha256": "f373f9096fbbd780dacb549a0cbd9ddbda3bf94357f5461af84f1e4917cccfbc",
+      "size": 10745
     },
     {
       "path": "app/preload.js",
       "url": "app/preload.js",
-      "sha256": "44623a56924be36f18ac77cfb5fa77116898f90d931cfd26d3c3a2f139d74310",
-      "size": 6858
+      "sha256": "2e9d9fd6ccea968b7a96118a387cb25bfc942870eae62336c0c3ccd5936d615a",
+      "size": 6437
     },
     {
       "path": "app/providers.js",
@@ -120,8 +120,8 @@
     {
       "path": "app/renderer/ask.js",
       "url": "app/renderer/ask.js",
-      "sha256": "79cc131a6aa3626991bc189be9e907fa273a5c694feacbf7f8789db33ce1bfaf",
-      "size": 2109
+      "sha256": "d6cc371f5e4dbf500bffc3b5d71f708464a03cff49e7f5d3a49f7c7f1b9c3fdb",
+      "size": 1995
     },
     {
       "path": "app/renderer/bubble-styles.css",
@@ -138,8 +138,8 @@
     {
       "path": "app/renderer/bubble-styles.js",
       "url": "app/renderer/bubble-styles.js",
-      "sha256": "1d703ae607a486d13777e5fe797b251c099b2e2eaa804ff329ddbee7c7ae11fb",
-      "size": 2574
+      "sha256": "f75d12062e1e4c4a7c0daa848ed0d616137ed840a077dc50f7d4b4e914ca29cd",
+      "size": 2556
     },
     {
       "path": "app/renderer/bubble.css",
@@ -234,8 +234,8 @@
     {
       "path": "app/renderer/pet.js",
       "url": "app/renderer/pet.js",
-      "sha256": "439f1f26ef793e3c78978428545633d03179b2521dfe7272bb866cc19b5e6e5e",
-      "size": 13077
+      "sha256": "f427741bdfc45d3b0b9adeb0bcc294860da9f029aac69e9af994f9205b0118ce",
+      "size": 13053
     },
     {
       "path": "app/renderer/settings.css",
@@ -342,7 +342,7 @@
     {
       "path": "使用说明.txt",
       "url": "%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt",
-      "sha256": "128d94568efda9d1177f45abbd3a83dc0eaa1da6c0a9758bdbabfc2fc769f97d",
+      "sha256": "24f1cde6197e6acfc7b9d5a334bbfafb88fd6dd3e7428562dfa78998385ed757",
       "size": 10582
     },
     {

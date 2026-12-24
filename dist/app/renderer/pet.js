@@ -224,7 +224,7 @@ async function showAnimation(kind, a, b) {
   updateTrayIcon();
 }
 
-/** Show a specific animation from the 蓝色大肥鱼表情包 folder. */
+/** Show a specific animation from this character's reaction folder. */
 function showReaction(name) {
   if (typeof name !== "string" || !name) return;
   showAnimation("reaction", name).catch(() => {});
@@ -399,7 +399,7 @@ async function boot() {
     const note = document.createElement("div");
     note.id = "fallback";
     note.textContent = "找不到素材";
-    note.title = "请确认程序旁边有「蓝色大肥鱼表情包」文件夹";
+    note.title = "请确认程序旁边有表情包文件夹";
     document.body.append(note);
   }
 }

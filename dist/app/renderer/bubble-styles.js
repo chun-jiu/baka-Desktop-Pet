@@ -13,7 +13,7 @@
 const grid = document.getElementById("grid");
 
 /** Long enough to wrap onto a second line, so the cards show the real shape. */
-let SAMPLE = "咱来啦！咱是琪露诺～\n右键我可以看菜单。";
+let SAMPLE = "你好呀～\n右键我可以看菜单。";
 
 let selected = null;
 

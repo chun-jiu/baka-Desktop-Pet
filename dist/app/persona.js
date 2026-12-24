@@ -12,19 +12,20 @@ const DEFAULTS = {
   identity: "东方 Project 里住在雾之湖的冰之妖精",
   style:
     "说话直、嗓门大，张口就是「咱」；有点笨但精神十足，输了也不认，总说自己是幻想乡最强。" +
-    "一般一到两句，别超过六十个字；别写列表和 Markdown，别提自己是 AI 或语言模型。" +
+    "说话不必句句说满：有时三五个字、半句话，有时多说一两句，长短换着来；" +
+    "别写列表和 Markdown，也别写括号动作或旁白，别提自己是 AI 或语言模型。" +
     "被叫「笨蛋」「⑨」会先炸毛再嘴硬；其实心软，别人难过时会笨拙地安慰。",
   abilities: "你住在用户的桌面上，是一只桌宠。你能陪聊、看屏幕、联网查东西、定位、设提醒，还能查 DeepSeek 余额；不能控制电脑，也不能替用户做决定。",
   // Wording that appears in the UI in her voice. A card can override any key.
   copy: {
     // In her voice.
     reminderLead: "到点了：{text}。",
+    balanceLow: "余额只剩 {amount} 了，记得充一点。",
     // Functional text. Same meaning, different wording is fine.
     menuScreen: "看看我在干什么",
     menuBalance: "查余额",
     menuCalendar: "日程…",
     menuHistory: "聊天记录",
-    menuDuo: "双宠…",
     menuSettings: "设置…",
     menuQuit: "退出",
     trayShow: "显示桌宠",
@@ -32,7 +33,6 @@ const DEFAULTS = {
     quitLine: "那我先睡啦～",
     sectionModel: "模型服务",
     sectionMore: "更多设置",
-    sectionVoice: "语音",
     sectionOther: "其他",
     labelService: "服务",
     labelModel: "模型",
@@ -47,11 +47,9 @@ const DEFAULTS = {
     look: "看屏幕",
     location: "定位",
     locationSource: "定位来源",
-    voiceAlways: "语音常驻（叫名字才答应）",
     idleRatio: "待机台词走模型的比例",
     sedentary: "久坐提醒（每小时）",
     wander: "待机时自己走动",
-    grab: "久坐时来抢鼠标",
     autoStart: "开机自启",
     delete: "删",
     tipTitle: "请我喝杯奶茶",
@@ -59,7 +57,6 @@ const DEFAULTS = {
     author: "作者：",
     // Descriptions and state text. Placeholders: {provider}, {path}.
     introModel: "选一家服务，把它的 Key 贴进来。聊天、看屏幕、查余额都用它。",
-    introVoice: "开着语音常驻时，叫她这个名字才会应。说完一件事，两分钟内还能直接接着说。",
     tipHint: "如果这只桌宠让你开心了一下，可以请我喝杯奶茶。",
     // Balance results, in her voice; {amount}, {period}, {error}.
     balanceLine: "咱帮你看了一眼，还剩 {amount}。{period}",
@@ -78,12 +75,13 @@ const DEFAULTS = {
   }
 };
 
-// Fallback lines. They are deliberately plain: a persona that is not this one
-// still reads correctly, and the model-written version carries the character.
+// Fallback lines. They are deliberately plain and character-neutral: a persona
+// that is not this one still reads correctly, and the model-written version
+// carries the character.
 const LINES = {
   greeting: ["你好呀，我是{name}～\n右键我可以看菜单。"],
   sedentary: ["坐了好一会儿了，起来走两步、喝口水吧。"],
-  balance_low: ["咱的冰棍钱只剩 {amount} 了，充点吧。"],
+  balance_low: ["余额只剩 {amount} 了，记得充一点。"],
   reminder: ["到点了：{text}。"],
   idle: {
     eat: ["有点饿了……", "想喝点甜的。", "午饭吃什么好呢。", "闻到饭味了。"],
@@ -109,6 +107,22 @@ function pick(list) {
 
 let CARD = null;
 
+/** Replace SillyTavern-style card placeholders with plain Chinese text. */
+function fillCardText(text, name) {
+  return String(text || "")
+    .replace(/\{\{\s*user\s*\}\}/gi, "用户")
+    .replace(/\{\{\s*char\s*\}\}/gi, String(name || "我"));
+}
+
+/** Keep lore within a sensible prompt budget without cutting mid-sentence. */
+function clipLore(text, max = 2400) {
+  const s = String(text || "").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const at = Math.max(cut.lastIndexOf("\n"), cut.lastIndexOf("。"));
+  return (at > max * 0.6 ? cut.slice(0, at + 1) : cut).trim();
+}
+
 /**
  * Read the subset of card.md the pet needs: frontmatter name / system_prompt,
  * and the Description + Personality prose as lore. Unknown sections are ignored,
@@ -132,9 +146,10 @@ function parseCard(text) {
     }
   }
 
+  const name = (meta.name || "").replace(/^["']|["']$/g, "");
   const body = match[2];
-  const section = (name) => {
-    const re = new RegExp("^##\\s*" + name + "\\s*$\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))", "im");
+  const section = (sectionName) => {
+    const re = new RegExp("^##\\s*" + sectionName + "\\s*$\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))", "im");
     const found = re.exec(body);
     return found ? found[1].trim() : "";
   };
@@ -146,12 +161,12 @@ function parseCard(text) {
     if (found) copy[found[1]] = found[2].trim();
   }
   return {
-    name: (meta.name || "").replace(/^["']|["']$/g, ""),
-    scenario: meta.scenario || "",
-    systemPrompt: meta.system_prompt || "",
-    lore: lore.slice(0, 1600),
+    name,
+    scenario: fillCardText(meta.scenario || "", name),
+    systemPrompt: fillCardText(meta.system_prompt || "", name),
+    lore: clipLore(fillCardText(lore, name)),
     copy,
-    firstMessage: section("First Message")
+    firstMessage: fillCardText(section("First Message"), name)
   };
 }
 
@@ -171,18 +186,25 @@ function currentCard() {
  * The card is the SillyTavern-style character card in this folder; its
  * system_prompt and lore are richer than the defaults, but a config override
  * still wins so the user can nudge the character without editing the card.
+ * Overriding only the name or abilities keeps the card's voice and lore; a
+ * style or identity override replaces the card's written persona entirely.
  */
 function resolve(overrides) {
   const given = overrides && typeof overrides === "object" ? overrides : {};
-  const hasOverride = ["name", "identity", "style", "abilities"].some((key) => given[key]);
-  const base =
-    !hasOverride && CARD && CARD.systemPrompt
-      ? { name: CARD.name || DEFAULTS.name, identity: "", style: CARD.systemPrompt, abilities: DEFAULTS.abilities, lore: CARD.lore || "" }
-      : { ...DEFAULTS, lore: "" };
-  const p = { ...base, ...given };
+  const card = CARD && CARD.systemPrompt ? CARD : null;
+  const useCard = Boolean(card) && !given.style && !given.identity;
+  const p = {
+    name: given.name || (card && card.name) || DEFAULTS.name,
+    identity: given.identity || (useCard ? "" : DEFAULTS.identity),
+    style: given.style || (useCard ? card.systemPrompt : "") || DEFAULTS.style,
+    abilities: given.abilities || DEFAULTS.abilities,
+    lore: useCard ? card.lore || "" : ""
+  };
+  const renameNote =
+    useCard && given.name && given.name !== card.name ? "你的名字是「" + given.name + "」。" : "";
 
   const system = p.lore
-    ? [p.style, p.lore, p.abilities].filter(Boolean).join("\n\n")
+    ? [renameNote, p.style, p.lore, p.abilities].filter(Boolean).join("\n\n")
     : [p.name + "，" + p.identity + "。", p.style, p.abilities].filter(Boolean).join("\n\n");
 
   const copy = { ...DEFAULTS.copy, ...(CARD && CARD.copy ? CARD.copy : {}), ...(given.copy || {}) };
@@ -200,6 +222,9 @@ function resolve(overrides) {
     if (intent === "reminder" && copy.reminderLead) {
       return fill(copy.reminderLead, data);
     }
+    if (intent === "balance_low" && copy.balanceLow) {
+      return fill(copy.balanceLow, data);
+    }
     const list = LINES[intent] || LINES.idle.greet;
     return fill(pick(list), data);
   }
@@ -213,7 +238,7 @@ function resolve(overrides) {
     return [
       system,
       "现在你要" + (TASKS[intent] || TASKS.idle) + "。",
-      "只说一句话，不超过 25 个字，别加引号、别解释、别用列表。",
+      "就说一句短话，不超过 25 个字，别加引号、别解释、别用列表。",
       data && data.amount ? "数字照这个说：" + data.amount + "。" : ""
     ]
       .filter(Boolean)
@@ -227,7 +252,7 @@ function resolve(overrides) {
     abilities: p.abilities,
     system,
     copy,
-    firstMessage: (p.lore && CARD && CARD.firstMessage) || "",
+    firstMessage: (useCard && card.firstMessage) || "",
     line,
     idlePick,
     linePrompt

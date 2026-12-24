@@ -163,38 +163,35 @@ class DuoService {
 
   beginConversation() {
     if (this.hostConversation) return true;
-    const make = () => ({
-      hostId: this.id,
-      hostName: this.name,
-      startedAt: Date.now(),
-      updatedAt: Date.now()
-    });
-    try {
+    const writeLock = () => {
+      const now = Date.now();
+      const lock = { hostId: this.id, hostName: this.name, startedAt: now, updatedAt: now };
       const fd = fs.openSync(this.conversationPath, "wx");
-      fs.writeFileSync(fd, JSON.stringify(make()));
-      fs.closeSync(fd);
+      try {
+        fs.writeFileSync(fd, JSON.stringify(lock));
+      } finally {
+        fs.closeSync(fd);
+      }
       this.hostConversation = true;
       this.conversation = { hostId: this.id, hostName: this.name };
       this.poll().catch(() => {});
+    };
+    try {
+      writeLock();
       return true;
     } catch (err) {
       if (!err || err.code !== "EEXIST") return false;
-      const current = readJsonSync(this.conversationPath);
-      if (current && current.hostId !== this.id && Date.now() - Number(current.updatedAt || 0) <= SESSION_TTL_MS) {
-        return false;
-      }
-      try { fs.unlinkSync(this.conversationPath); } catch (_) {}
-      try {
-        const fd = fs.openSync(this.conversationPath, "wx");
-        fs.writeFileSync(fd, JSON.stringify(make()));
-        fs.closeSync(fd);
-        this.hostConversation = true;
-        this.conversation = { hostId: this.id, hostName: this.name };
-        this.poll().catch(() => {});
-        return true;
-      } catch (_) {
-        return false;
-      }
+    }
+    const current = readJsonSync(this.conversationPath);
+    if (current && current.hostId !== this.id && Date.now() - Number(current.updatedAt || 0) <= SESSION_TTL_MS) {
+      return false;
+    }
+    try { fs.unlinkSync(this.conversationPath); } catch (_) {}
+    try {
+      writeLock();
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 

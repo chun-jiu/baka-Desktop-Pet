@@ -19,21 +19,17 @@ function refresh() {
     : "跟" + selfName + "说话…";
 }
 
+/** ask:info and duo:state carry the same fields in two shapes. */
 function applyPeer(info) {
-  selfName = (info && info.name) || selfName;
+  const self = info && info.self;
+  selfName = (info && (info.name || (self && self.name))) || selfName;
   peerName = (info && info.peer && info.peer.name) || "";
   peerOnline = Boolean(info && info.connected);
   document.title = "跟" + selfName + "说话";
   refresh();
 }
 
-function applyDuoState(state) {
-  selfName = (state && state.self && state.self.name) || selfName;
-  peerName = (state && state.peer && state.peer.name) || "";
-  peerOnline = Boolean(state && state.connected);
-  document.title = "跟" + selfName + "说话";
-  refresh();
-}
+const applyDuoState = applyPeer;
 
 function send() {
   const text = inputEl.value.trim();

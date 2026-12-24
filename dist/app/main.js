@@ -552,11 +552,10 @@ function systemPrompt() {
   if (cfg.lang === "ja") parts.push(character.jaVoice);
   parts.push(naturalVoice.forLanguage(cfg.lang));
   const now = new Date();
-  const pad = (n) => String(n).padStart(2, "0");
   parts.push(
     "现在是 " +
-      now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
-      " " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds()) +
+      now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) +
+      " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds()) +
       "（星期" + "日一二三四五六"[now.getDay()] + "）。"
   );
   parts.push("设置提醒时用本地时间，精确到秒（例如 2026-12-11T21:03:05），不要带 Z 或时区后缀。");
@@ -1088,8 +1087,6 @@ async function maybeSummarise() {
     messagesSinceSummary = Math.max(0, MEMORY_SUMMARY_EVERY - 3);
   }
 }
-
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------------------------------------------------------------------------
 // Assets — local only. There is no host to fall back to.
@@ -2145,7 +2142,7 @@ function endReplyBubble(text) {
  * they send to the model.
  */
 async function finishReply(reply) {
-  if (!reply || !reply.trim()) throw new Error("她没说话，再问一次试试");
+  if (!reply || !reply.trim()) throw new Error("没说话，再问一次试试");
   const { text: clean, label } = splitMood(reply);
   const finalText = clean || reply;
   pushChatMessage("assistant", finalText);
@@ -3314,15 +3311,15 @@ function registerIpc() {
         note: item.note || ""
       })),
       savedKeys: Object.fromEntries(providers.PROVIDERS.map((item) => [item.id, hasApiKey(item.id)])),
-    options: {
-      web: config.web !== false,
-      vision: config.vision !== false,
-      location: config.location !== false,
-      locationSource: config.locationSource === "ip" ? "ip" : "system",
-      autoStart: autoStartEnabled(),
-      idleApiRatio: Math.max(0, Math.min(100, Number(config.idleApiRatio) || 0)),
-      sedentaryReminder: config.sedentaryReminder !== false,
-      wander: config.wander !== false,
+      options: {
+        web: config.web !== false,
+        vision: config.vision !== false,
+        location: config.location !== false,
+        locationSource: config.locationSource === "ip" ? "ip" : "system",
+        autoStart: autoStartEnabled(),
+        idleApiRatio: Math.max(0, Math.min(100, Number(config.idleApiRatio) || 0)),
+        sedentaryReminder: config.sedentaryReminder !== false,
+        wander: config.wander !== false
       }
     };
   });
@@ -3475,9 +3472,10 @@ function registerIpc() {
     if (!before) return { ok: true, summary: "", before: 0, after: 0 };
     const apiKey = getApiKey();
     if (!apiKey) return { ok: false, error: "还没配 Key" };
+    const petName = personaConfig().name;
     const recent = chatMessages
       .slice(-40)
-      .map((msg) => (msg.role === "user" ? "用户：" : "桌宠：") + String(msg.content).slice(0, 300))
+      .map((msg) => (msg.role === "user" ? "用户：" : petName + "：") + String(msg.content).slice(0, 300))
       .join("\n");
     const instruction =
       "把下面这段桌宠和用户的对话压缩成一段不超过 120 字的中文摘要。" +
@@ -3517,7 +3515,7 @@ function registerIpc() {
         raw = chatMessages
           .slice(-6)
           .map((msg) =>
-            (msg.role === "user" ? "用户说：" : "桌宠说：") +
+            (msg.role === "user" ? "用户说：" : petName + "说：") +
             String(msg.content).replace(/\s+/g, " ").slice(0, 60)
           )
           .join("；");
